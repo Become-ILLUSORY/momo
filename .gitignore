@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+test_output/
+.venv/
+venv/
+.env
+*.pdf

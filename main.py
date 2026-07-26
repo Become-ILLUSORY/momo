@@ -1,18 +1,20 @@
 import os
 import re
+import sys
 import json
 import time
 import shutil
 import tempfile
 import requests
 import smtplib
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
 from email.header import Header
+from email.utils import formataddr
 from weasyprint import HTML
 import html as _html_mod
 
@@ -25,9 +27,15 @@ SMTP_PORT = int(os.getenv("SMTP_PORT", "465"))
 SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASS = os.getenv("SMTP_PASS", "")
 MAX_WORKERS = int(os.getenv("MAX_WORKERS", "3"))
+WORDS_PER_TEXT = int(os.getenv("WORDS_PER_TEXT", "25"))
+MAX_TEXTS = int(os.getenv("MAX_TEXTS", "4"))
+PASSAGE_WORKERS = int(os.getenv("PASSAGE_WORKERS", "3"))
+LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "5"))
+LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "300"))
+API_MAX_RETRIES = int(os.getenv("API_MAX_RETRIES", "3"))
 
-BEIJING_TZ = timedelta(hours=8)
-TODAY = (datetime.utcnow() + BEIJING_TZ).strftime("%Y-%m-%d")
+BEIJING_TZ = timezone(timedelta(hours=8))
+TODAY = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
 
 
 def mask_email(email: str) -> str:
@@ -42,20 +50,20 @@ def mask_email(email: str) -> str:
     return f"{masked_user}@{domain}"
 
 DIFFICULTY_CONFIG = {
-    1: {"name": "基础档", "word_count": "350-380",
+    1: {"name": "基础档", "word_count": "350-400",
         "sentence_rule": "长难句占比低于15%，从句嵌套不超过1层",
         "vocab_rule": "使用考研大纲基础释义，无生僻义",
         "question_rule": "4道细节题+1道主旨题，干扰项简单，侧重词义识别",
         "temperature": 0.5},
-    2: {"name": "标准档（英二真题难度）", "word_count": "380-420",
+    2: {"name": "标准档（英二真题难度）", "word_count": "420-470",
         "sentence_rule": "长难句占比15%-20%，从句嵌套不超过2层",
-        "vocab_rule": "使用考研大纲核心释义，优先真题高频熟词僻义",
-        "question_rule": "3道细节题+1道推理题+1道主旨/态度题，干扰项覆盖偷换概念、正反混淆、无中生有、范围失当",
+        "vocab_rule": "全文以考研大纲词汇的核心常用释义为主（约85%，对标真题），仅目标单词以外的词汇可少量使用真题高频熟词僻义（不超过10%）",
+        "question_rule": "2道细节题+1道推理题+1道例证/人物观点题+1道主旨/态度题，干扰项覆盖偷换概念、正反混淆、范围失当、因果倒置",
         "temperature": 0.6},
-    3: {"name": "强化档（英二上限难度）", "word_count": "400-450",
+    3: {"name": "强化档（英二上限难度）", "word_count": "450-500",
         "sentence_rule": "长难句占比20%-25%，含嵌套从句、插入语等复杂结构",
-        "vocab_rule": "侧重熟词僻义与一词多义，部分使用语境引申义",
-        "question_rule": "2道细节题+2道推理判断题+1道主旨/态度题，干扰项迷惑性更强",
+        "vocab_rule": "仅目标单词以外的词汇可适度使用熟词僻义与一词多义（10%-15%，对标真题上限），且上下文必须提供推断词义的线索",
+        "question_rule": "2道细节题+1道推理题+1道例证题+1道主旨/态度题，干扰项迷惑性更强，正确答案对原文的改写更抽象（概括浓缩、例证抽象化为主）",
         "temperature": 0.65},
 }
 
@@ -74,40 +82,136 @@ def load_users() -> list[dict]:
     return []
 
 
+# ===================== 通用重试 =====================
+class _Retryable(Exception):
+    """标记为可重试的临时性错误（限流、服务端错误、输出不合格等）"""
+
+
 # ===================== 墨墨 API =====================
+def _maimemo_post(path: str, token: str, body: dict | None = None) -> dict:
+    url = f"https://open.maimemo.com/open/api/v1/{path}"
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    last_err = ""
+    for attempt in range(1, API_MAX_RETRIES + 1):
+        try:
+            resp = requests.post(url, headers=headers, json=body, timeout=15)
+            if resp.status_code == 429 or resp.status_code >= 500:
+                raise _Retryable(f"HTTP {resp.status_code}")
+            resp.raise_for_status()
+            return resp.json()
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
+                json.JSONDecodeError, _Retryable) as e:
+            last_err = str(e) or type(e).__name__
+            if attempt < API_MAX_RETRIES:
+                time.sleep(attempt * 3)
+    raise RuntimeError(f"墨墨API请求失败（已重试{API_MAX_RETRIES}次）{path}: {last_err}")
+
+
 def get_today_progress(token: str) -> dict:
     """获取今日学习进度：{finished, total, study_time}"""
-    url = "https://open.maimemo.com/open/api/v1/study/get_study_progress"
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    resp = requests.post(url, headers=headers, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
+    data = _maimemo_post("study/get_study_progress", token)
     return data.get("data", {}).get("progress", {})
 
 
-def get_today_words(token: str, limit: int = 1000) -> list[str]:
-    url = "https://open.maimemo.com/open/api/v1/study/get_today_items"
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    resp = requests.post(url, headers=headers, json={"limit": limit}, timeout=15)
-    resp.raise_for_status()
-    data = resp.json()
-    return [item["voc_spelling"] for item in data.get("data", {}).get("today_items", [])]
+def get_today_items(token: str, limit: int = 1000) -> list[dict]:
+    """获取今日学习单词，含first_response（当天反馈）和is_new字段"""
+    data = _maimemo_post("study/get_today_items", token, {"limit": min(limit, 1000)})
+    items = data.get("data", {}).get("today_items", [])
+    return [it for it in items if it.get("voc_spelling")]
 
 
-def split_into_groups(words: list, n: int = 4) -> list[list[str]]:
+def query_study_records(token: str, spellings: list[str]) -> dict[str, dict]:
+    """批量查询学习记录，返回 {拼写小写: 记录}，含tags(STICKING顽固/WELL_FAMILIAR熟知)和study_count"""
+    data = _maimemo_post("study/query_study_records", token,
+                         {"spellings": spellings[:1000], "limit": 1000})
+    records = data.get("data", {}).get("records", [])
+    return {r["voc_spelling"].lower(): r for r in records if r.get("voc_spelling")}
+
+
+# 反馈的记忆强度基准分（越低越薄弱，排序越靠前）
+_RESPONSE_SCORE = {
+    "FORGET": 0,                 # 忘记：最优先强化
+    "CANCEL_WELL_FAMILIAR": 10,  # 取消熟知：说明之前高估了
+    "VAGUE": 15,                 # 模糊
+    None: 40,                    # 无有效反馈：中间优先级
+    "FAMILIAR": 60,              # 认识
+    "WELL_FAMILIAR": 90,         # 熟知：基本不需要强化
+}
+
+
+def _has_tag(rec: dict, tag: str) -> bool:
+    """tags实测返回列表（如['STICKING']），文档写的是字符串，两者都兼容"""
+    tags = rec.get("tags") or []
+    if isinstance(tags, str):
+        tags = [tags]
+    return tag in tags
+
+
+def _effective_response(item: dict, rec: dict) -> str | None:
+    """当天反馈优先；还没背到的词（UNSPECIFIED）回退用学习记录里的上次反馈"""
+    for resp in (item.get("first_response"), rec.get("last_response")):
+        if resp in _RESPONSE_SCORE:
+            return resp
+    return None
+
+
+def sort_words_by_weakness(items: list[dict], records: dict[str, dict]) -> list[str]:
+    """按记忆薄弱程度排序：忘记 > 顽固词 > 模糊 > 新词 > 认识 > 熟知"""
+    def score(it):
+        rec = records.get(it["voc_spelling"].lower(), {})
+        s = _RESPONSE_SCORE[_effective_response(it, rec)]
+        if _has_tag(rec, "STICKING"):     # 墨墨标记的顽固单词
+            s -= 25
+        elif _has_tag(rec, "WELL_FAMILIAR"):
+            s += 30
+        if it.get("is_new"):              # 新学单词需要语境巩固
+            s -= 10
+        if rec.get("study_count", 0) >= 8 and not _has_tag(rec, "WELL_FAMILIAR"):
+            s -= 10                       # 背了很多遍仍未熟知，属于老大难
+        return s
+    return [it["voc_spelling"] for it in sorted(items, key=score)]
+
+
+def split_into_groups(words: list, words_per_group: int = WORDS_PER_TEXT,
+                      max_groups: int = MAX_TEXTS) -> list[list[str]]:
+    """将按薄弱度排序的单词分组，篇数不超过max_groups。
+
+    全局最薄弱的 n×words_per_group 个词构成"嵌入池"（进文章，强化最深），
+    其余构成"复现池"（进题干/选项）。两池分别交错分到各组，
+    每组 = 嵌入词（前段，≤words_per_group个）+ 复现词（后段），各篇难词分布均匀。
+    """
     if not words:
         return []
-    base, rem = len(words) // n, len(words) % n
-    groups, start = [], 0
-    for i in range(n):
-        size = base + (1 if i < rem else 0)
-        groups.append(words[start:start + size])
-        start += size
-    return groups
+    n = min(max_groups, (len(words) + words_per_group - 1) // words_per_group)
+    embed_pool = words[:n * words_per_group]
+    extra_pool = words[n * words_per_group:]
+    return [embed_pool[i::n] + extra_pool[i::n] for i in range(n)]
 
 
 # ===================== LLM 调用 (JSON模式) =====================
-def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384) -> dict:
+def _extract_json(content: str) -> dict:
+    """从模型输出中提取JSON对象，容忍```json围栏和前后杂质"""
+    content = content.strip()
+    m = re.match(r"^```(?:json)?\s*(.*?)\s*```$", content, re.S)
+    if m:
+        content = m.group(1)
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        start, end = content.find("{"), content.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(content[start:end + 1])
+        raise
+
+
+def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384,
+                  validator=None) -> dict:
+    """调用LLM并解析JSON输出。
+
+    可重试：限流(429)、服务端错误(5xx)、网络异常、超时、输出截断、
+    JSON解析失败、validator结构校验不通过。
+    不重试：4xx客户端错误（key无效、模型名错误等），立即抛出。
+    """
     url = f"{OPENAI_BASE_URL}/chat/completions"
     headers = {"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"}
     payload = {
@@ -121,40 +225,48 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384) -> d
         "response_format": {"type": "json_object"},
     }
 
-    for attempt in range(1, 4):
+    last_err = "未知错误"
+    for attempt in range(1, LLM_MAX_RETRIES + 1):
+        wait = min(60, 3 * 2 ** attempt)  # 6s → 12s → 24s → 48s → 60s
         try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=300)
-            resp.raise_for_status()
+            resp = requests.post(url, headers=headers, json=payload, timeout=LLM_TIMEOUT)
+            if resp.status_code == 429 or resp.status_code >= 500:
+                retry_after = resp.headers.get("Retry-After", "")
+                if retry_after.isdigit():
+                    wait = min(120, max(wait, int(retry_after)))
+                raise _Retryable(f"HTTP {resp.status_code}: {resp.text[:200]}")
+            if resp.status_code >= 400:
+                raise RuntimeError(f"LLM请求被拒绝（不重试）HTTP {resp.status_code}: {resp.text[:300]}")
+
             data = resp.json()
-            finish_reason = data["choices"][0].get("finish_reason")
-            content = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            if choice.get("finish_reason") == "length":
+                r = data.get("usage", {}).get("completion_tokens_details", {}).get("reasoning_tokens", 0)
+                raise _Retryable(f"输出被截断（reasoning:{r}）")
 
-            if finish_reason == "length":
-                usage = data.get("usage", {})
-                r = usage.get("completion_tokens_details", {}).get("reasoning_tokens", 0)
-                print(f"⚠️ 截断（reasoning:{r}），重试（{attempt}/3）")
-                time.sleep(attempt * 10)
-                continue
+            content = (choice.get("message") or {}).get("content") or ""
+            if not content.strip():
+                raise _Retryable("模型返回空内容")
 
-            content = content.strip()
-            if content.startswith("```json"):
-                content = content[7:-3].strip()
-            elif content.startswith("```"):
-                content = content[3:-3].strip()
-            return json.loads(content)
+            result = _extract_json(content)
+            if validator and (problem := validator(result)):
+                raise _Retryable(f"输出结构校验失败: {problem}")
+            return result
 
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+            last_err = f"网络异常: {type(e).__name__}"
         except json.JSONDecodeError as e:
-            print(f"⚠️ JSON解析失败: {e}，重试（{attempt}/3）")
-            if attempt < 3:
-                time.sleep(attempt * 5)
-        except requests.exceptions.ReadTimeout:
-            print(f"⏳ 超时，重试（{attempt}/3）")
-            if attempt < 3:
-                time.sleep(attempt * 5)
-        except Exception as e:
-            raise RuntimeError(f"LLM异常: {e}")
+            last_err = f"JSON解析失败: {e}"
+        except (KeyError, IndexError, TypeError) as e:
+            last_err = f"响应格式异常: {type(e).__name__}: {e}"
+        except _Retryable as e:
+            last_err = str(e)
 
-    raise RuntimeError("LLM调用失败")
+        if attempt < LLM_MAX_RETRIES:
+            print(f"⚠️ {last_err}，{wait}s后重试（{attempt}/{LLM_MAX_RETRIES}）")
+            time.sleep(wait)
+
+    raise RuntimeError(f"LLM调用失败（已重试{LLM_MAX_RETRIES}次）: {last_err}")
 
 
 # ===================== 文件缓存 =====================
@@ -172,15 +284,59 @@ def load_json(work_dir, idx, name):
 
 
 # ===================== 核心生成步骤 (2步走) =====================
-def gen_article_and_translation(word_list, text_idx, config):
-    prompt = f"""请根据提供的单词列表，撰写一篇符合考研英语二难度的文章及其中文翻译。
+def _validate_art_trans(d: dict) -> str | None:
+    """校验文章+翻译的结构，返回问题描述；None表示通过"""
+    article = d.get("article")
+    if not isinstance(article, str) or len(article.split()) < 100:
+        return "article缺失或过短"
+    if not isinstance(d.get("translation"), str) or not d["translation"].strip():
+        return "translation缺失"
+    return None
 
-【命题要求】
-1. 体裁：商业经济、社会生活、科技科普、教育文化（任选其一）。
-2. 词数：{config['word_count']}词。
-3. 必须包含所有给定的目标单词，每个单词用 **加粗** 标记。允许必要的语法变形。
-4. 结构要求：现象引入 → 原因/数据展开 → 案例支撑 → 趋势/结论。
-5. 语言风格：{config['sentence_rule']}；{config['vocab_rule']}。
+
+def _validate_qa(d: dict) -> str | None:
+    """校验题目结构，顺带规范化answer字段"""
+    qs = d.get("questions")
+    if not isinstance(qs, list) or len(qs) < 5:
+        n = len(qs) if isinstance(qs, list) else 0
+        return f"questions数量不足（{n}/5）"
+    for i, q in enumerate(qs, 1):
+        if not isinstance(q, dict) or not q.get("question"):
+            return f"第{i}题缺少题干"
+        opts = q.get("options")
+        if not isinstance(opts, dict) or any(not opts.get(k) for k in "ABCD"):
+            return f"第{i}题选项不完整"
+        ans = str(q.get("answer", "")).strip().upper()
+        if not ans or ans[0] not in "ABCD":
+            return f"第{i}题答案无效: {q.get('answer')!r}"
+        q["answer"] = ans[0]
+        if not q.get("analysis"):
+            return f"第{i}题缺少解析"
+    return None
+
+
+def gen_article_and_translation(word_list, text_idx, config):
+    if len(word_list) > 18:
+        wc_rule = (f"{config['word_count']}词；本篇目标单词较多（{len(word_list)}个），"
+                   "词数可放宽至最多550词、段数6-8段，优先保证每个单词的语境自然典型")
+    else:
+        wc_rule = f"{config['word_count']}词"
+    prompt = f"""请根据提供的单词列表，撰写一篇考研英语二阅读理解Part A风格的文章及其中文翻译。
+
+【文章风格要求（对标英二历年真题Text）】
+1. 体裁与主题：英美外刊评论/特稿风格（The Guardian、The Atlantic社会版），背景设定在英国或美国社会。主题任选其一：社会现象与生活方式、公共政策与治理、商业经济与就业、科技对社会的影响、环境与城市、教育与心理。
+2. 词数：{wc_rule}（硬性要求，写完后自行清点，不足则扩写），分段每段约70-90词，不要输出文章标题（真题Text无标题）。
+3. 首段引入方式（任选其一，模仿真题）：具体数据开场（"Eight million ... each year"式）／具体事件或案例开场／现象对比（大众印象 vs 实际情况）／设问开场／问题警示开场。
+4. 主体展开：背景与原因分析 → 研究结论或专家观点 → 典型案例或反方观点。全文引用2-4处虚构但合理的研究、机构、专家，使用真题固定引用格式：
+   - "says [人名], a [职位] at [机构]" / "said [人名], chief executive of [机构]"
+   - "according to a survey by [机构]" / "a 2024 study of [样本] found that ..."
+   引用要专家观点与数据/民调混合，不要全是同一种。
+5. 结尾方式（任选其一）：趋势预判／呼吁行动／专家建议／开放式问题／作者态度确认。行文客观但隐含作者态度与倾向，为推理题和态度题留出命题空间。
+6. 语言难度：{config['sentence_rule']}；{config['vocab_rule']}。
+7. 目标单词使用规则（最高优先级，本文的核心目的是强化记忆这些单词）：
+   - 必须自然融入所有给定的目标单词，每个单词用 **加粗** 标记，允许必要的语法变形（时态、单复数、词性派生）。
+   - 每个目标单词必须使用其考研大纲的核心常用释义（即背单词书上的首要义项），置于语义线索清晰的具体语境中，读者根据上下文能印证词义。
+   - 严禁将目标单词用于生僻义、抽象引申义或隐喻用法；宁可句子朴素一些，也要保证词义典型、准确。
 
 【目标单词】
 {', '.join(word_list)}
@@ -190,23 +346,45 @@ def gen_article_and_translation(word_list, text_idx, config):
   "article": "英文文章正文，段落间用\\n\\n分隔，目标单词用**包裹",
   "translation": "中文翻译，逐段对应，段落间用\\n\\n分隔"
 }}"""
-    return call_llm_json(prompt, config["temperature"])
+    return call_llm_json(prompt, config["temperature"], validator=_validate_art_trans)
 
 
-def gen_questions_and_analysis(article, word_list, config):
-    prompt = f"""基于以下文章，生成5道考研英语二阅读理解选择题，并附带答案和解析。
+def gen_questions_and_analysis(article, word_list, config, extra_words=()):
+    extra_section = ""
+    if extra_words:
+        extra_section = f"""
+
+【必须优先复现的单词】（以下{len(extra_words)}个单词未进入文章，命题时把它们作为题干和选项的优先用词：目标是全部复现，至少复现三分之二，同样使用核心常用释义。干扰项、正确答案的同义替换、题干的设问都尽量从这些词中取材；确实无法自然融入的才可放弃，不得为凑单词写出不通顺的选项）
+{', '.join(extra_words)}"""
+    prompt = f"""基于以下文章，命制5道考研英语二阅读理解Part A风格的四选一选择题，并附答案和解析。只出阅读理解选择题，不出其他题型。
 
 【文章内容】
 {article}
 
-【命题要求】
+【题型与顺序】
 1. 题型分配：{config['question_rule']}。
-2. 选项设置：四选项长度均衡。干扰项需基于文章信息修改，必须包含常见考研陷阱。
-3. 解析格式：必须包含【定位原文】、【选项分析】（逐个分析对错原因）、【陷阱类型】。
-4. 尽量在题干或选项中自然融入部分目标单词。
+2. 5道题按文章行文顺序命制，且考查层次由表及里递进：细节 → 推理/隐含 → 例证或观点 → 建议/主旨。最后一题考查末段推论或全文主旨/作者态度。
 
-【目标单词】
-{', '.join(word_list)}
+【题干要求】
+真题题干分陈述补全型与疑问句型两类，5道题中两类都要出现，且不得5道题都用同一句式。从下列真题句式中选用：
+- 细节题："According to Paragraph N, ..." / "What is true about ...?" / "Compared with ..., today's ..." / "One reason for ... is that ..."
+- 推理/隐含题："It can be inferred/learned from Paragraph N that ..." / "It is implied in Paragraph N that ..."
+- 例证/数据功能题："... is mentioned to show ..." / "The statistics in Paragraph N are cited to ..." / "The example of ... illustrates ..."
+- 人物观点题："According to [专家名], ..." / "[专家名] would agree that ..."
+- 态度题："The author's attitude toward ... is ..." / "What does the author fear about ...?"
+- 主旨/标题题："The most suitable title for this text would be ..." / "Which of the following would be the best title for the text?"
+
+【选项要求】
+1. 四个选项语法结构平行（同一题内四项同构，如均为动词短语、均为名词短语或均为"would ..."结构），长度差不超过6词，避免正确答案因长度突出。
+2. 正确答案写法（真题规律）：中等长度（约6-12词），使用概括性、上位层面的表述，不复现原文的具体细节词。改写手法：同义替换、上位概念提取、数据转现象描述（如"23%晚点"→"晚点很常见"）、具体案例泛化、反向表述。不得照抄原文整句。
+3. 干扰项必须基于文章信息设计（不可凭空捏造无关内容），手法从以下真题常见陷阱中选取：偷换概念、正反混淆、范围失当（过度概括或过度具体）、因果倒置、部分真实（文中提及但非答案要点）、过度推断（超出原文因果链）、无中生有。迷惑强度遵循题型分配中的难度要求。
+4. 5道题的正确答案在A/B/C/D中尽量均衡分布，不得出现3道及以上连续相同答案。
+
+【解析要求】
+每题解析必须包含【定位原文】（指明段落并引用定位关键句）、【选项分析】（逐项说明对错原因及干扰项所用陷阱）、【陷阱类型】。
+
+【目标单词】（尽量在题干或选项中自然复现部分目标单词，复现时同样必须使用其核心常用释义，不得使用生僻义或抽象引申义）
+{', '.join(word_list)}{extra_section}
 
 【输出JSON格式】
 {{
@@ -219,33 +397,55 @@ def gen_questions_and_analysis(article, word_list, config):
     }}
   ]
 }}"""
-    return call_llm_json(prompt, config["temperature"])
+    return call_llm_json(prompt, config["temperature"], validator=_validate_qa)
+
+
+def _missing_words(article: str, word_list: list[str]) -> list[str]:
+    """返回未在文章中出现的目标单词（前缀匹配以容忍词形变化）"""
+    text = article.lower()
+    missing = []
+    for w in word_list:
+        lw = w.lower().strip()
+        stem = lw if len(lw) <= 4 else lw[:max(4, len(lw) - 3)]
+        if stem and stem not in text:
+            missing.append(w)
+    return missing
 
 
 def generate_passage(work_dir, word_list, text_idx, config, tag=""):
-    print(f"{tag}    📄 文章...", end=" ", flush=True)
+    # 组内单词分两层：前WORDS_PER_TEXT个嵌入文章（保证文章自然），其余优先复现在题干/选项
+    embed_words = word_list[:WORDS_PER_TEXT]
+    extra_words = word_list[WORDS_PER_TEXT:]
+
     art_trans = load_json(work_dir, text_idx, "art_trans")
     if not art_trans:
-        art_trans = gen_article_and_translation(word_list, text_idx, config)
+        art_trans = gen_article_and_translation(embed_words, text_idx, config)
         save_json(work_dir, text_idx, "art_trans", art_trans)
-        print("✅")
+        print(f"{tag}    📄 Text {text_idx} 文章 ✅", flush=True)
     else:
-        print("⏭️ (缓存)")
+        print(f"{tag}    📄 Text {text_idx} 文章 ⏭️ (缓存)", flush=True)
 
-    print(f"{tag}    ❓ 题目...", end=" ", flush=True)
+    missing = _missing_words(art_trans.get("article", ""), embed_words)
+    if missing:
+        print(f"{tag}    ⚠️ Text {text_idx} 有{len(missing)}个目标单词未入文: {', '.join(missing[:8])}{'...' if len(missing) > 8 else ''}", flush=True)
+
     qa = load_json(work_dir, text_idx, "qa")
     if not qa:
-        qa = gen_questions_and_analysis(art_trans["article"], word_list, config)
+        qa = gen_questions_and_analysis(art_trans["article"], embed_words, config, extra_words)
         save_json(work_dir, text_idx, "qa", qa)
-        print("✅")
+        print(f"{tag}    ❓ Text {text_idx} 题目 ✅", flush=True)
     else:
-        print("⏭️ (缓存)")
+        print(f"{tag}    ❓ Text {text_idx} 题目 ⏭️ (缓存)", flush=True)
 
-    return {
+    passage = {
         "article": art_trans.get("article", ""),
         "translation": art_trans.get("translation", ""),
         "questions": qa.get("questions", []),
     }
+    # 统计整组单词在"文章+题目"中的最终覆盖情况
+    combined = passage["article"] + " " + json.dumps(passage["questions"], ensure_ascii=False)
+    passage["uncovered"] = _missing_words(combined, word_list)
+    return passage
 
 
 # ===================== HTML 结构化解析 =====================
@@ -292,7 +492,7 @@ def analysis_to_html(questions):
 
 
 # ===================== PDF 模板生成 =====================
-def build_pdf_html(passage_results, all_words, config):
+def build_pdf_html(passage_results, all_words, config, uncovered=None):
     readings = "\n".join(
         f'<div class="passage-block"><h2 class="passage-title">Text {i}</h2>'
         f'<div class="article">{article_to_html(r["article"])}</div>'
@@ -310,6 +510,16 @@ def build_pdf_html(passage_results, all_words, config):
         f'{translation_to_html(r["translation"])}</div>'
         for i, r in enumerate(passage_results, 1)
     )
+    uncovered_block = ""
+    if uncovered:
+        covered_n = len(all_words) - len(uncovered)
+        uncovered_block = (
+            f'<div class="uncovered-section"><h2>今日单词覆盖情况</h2>'
+            f'<p class="uncovered-meta">共 {len(all_words)} 词，文章与题目已覆盖 {covered_n} 词'
+            f'（记忆薄弱的单词已优先安排进文章和题目）。'
+            f'以下 {len(uncovered)} 词未能自然融入，可在墨墨中自行复习：</p>'
+            f'<p class="uncovered-words">{_esc("，".join(uncovered))}</p></div>'
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -350,6 +560,10 @@ body {{ font-family: 'Noto Serif CJK SC','Songti SC','SimSun',serif; font-size: 
 .translation-block {{ margin-bottom: 24px; }}
 .translation-block p {{ margin: 0 0 8px 0; text-align: justify; text-indent: 2em; }}
 .translation-block strong {{ color: #8e44ad; }}
+.uncovered-section {{ page-break-before: always; }}
+.uncovered-section > h2 {{ font-size: 16pt; color: #1a1a2e; border-bottom: 3px double #34495e; padding-bottom: 10px; margin: 0 0 24px 0; }}
+.uncovered-meta {{ color: #7f8c8d; margin-bottom: 12px; }}
+.uncovered-words {{ line-height: 2.2; font-size: 11.5pt; color: #2c3e50; }}
 .footer {{ text-align: center; margin-top: 36px; padding-top: 12px; border-top: 1px solid #eee; color: #bdc3c7; font-size: 8.5pt; }}
 </style></head><body>
 <div class="header">
@@ -359,6 +573,7 @@ body {{ font-family: 'Noto Serif CJK SC','Songti SC','SimSun',serif; font-size: 
 {readings}
 <div class="answer-section"><h2>答案与解析</h2>{answers}</div>
 <div class="translation-section"><h2>全文翻译</h2>{translations}</div>
+{uncovered_block}
 <div class="footer">由墨墨背单词 + AI 自动生成</div>
 </body></html>"""
 
@@ -371,8 +586,8 @@ def html_to_pdf(html_str):
 def send_email(pdf_bytes, to_email, config):
     subject = f"每日单词巩固阅读 - {TODAY}（{config['name']}）"
     msg = MIMEMultipart()
-    msg["From"] = Header(f"墨墨单词助手 <{SMTP_USER}>")
-    msg["To"] = Header(to_email)
+    msg["From"] = formataddr((str(Header("墨墨单词助手", "utf-8")), SMTP_USER))
+    msg["To"] = to_email
     msg["Subject"] = Header(subject, "utf-8")
     msg.attach(MIMEText("今日单词巩固阅读 PDF 已生成，请查看附件。", "plain", "utf-8"))
 
@@ -382,17 +597,32 @@ def send_email(pdf_bytes, to_email, config):
     att.add_header("Content-Disposition", "attachment", filename=("utf-8", "", f"每日单词巩固阅读-{TODAY}.pdf"))
     msg.attach(att)
 
-    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=15) as smtp:
-        smtp.login(SMTP_USER, SMTP_PASS)
-        smtp.sendmail(SMTP_USER, to_email, msg.as_string())
+    for attempt in range(1, 4):
+        try:
+            if SMTP_PORT == 465:
+                with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=30) as smtp:
+                    smtp.login(SMTP_USER, SMTP_PASS)
+                    smtp.sendmail(SMTP_USER, to_email, msg.as_string())
+            else:  # 587等端口走STARTTLS
+                with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as smtp:
+                    smtp.starttls()
+                    smtp.login(SMTP_USER, SMTP_PASS)
+                    smtp.sendmail(SMTP_USER, to_email, msg.as_string())
+            return
+        except (smtplib.SMTPException, OSError) as e:
+            if attempt == 3:
+                raise RuntimeError(f"邮件发送失败（已重试3次）: {e}")
+            print(f"⚠️ 邮件发送失败: {e}，{attempt * 10}s后重试（{attempt}/3）")
+            time.sleep(attempt * 10)
 
 
 # ===================== 单用户流程 =====================
-def process_user(user):
+def process_user(user) -> bool:
+    """处理单个用户，返回是否成功（今日无单词视为成功）"""
     token = user["maimemo_token"]
     email = user["email"]
     difficulty = user.get("difficulty", 2)
-    config = DIFFICULTY_CONFIG[difficulty]
+    config = DIFFICULTY_CONFIG.get(difficulty, DIFFICULTY_CONFIG[2])
     tag = f"[{mask_email(email)}]"
 
     print(f"\n{'─'*60}")
@@ -409,26 +639,51 @@ def process_user(user):
         total = 200
 
     try:
-        words = get_today_words(token, limit=max(total, 1))
+        items = get_today_items(token, limit=max(total, 1))
     except Exception as e:
         print(f"{tag} ❌ 获取单词失败: {e}")
-        return
-    if not words:
+        return False
+    if not items:
         print(f"{tag} ℹ️ 今日无单词，跳过")
-        return
-    print(f"{tag} ✅ 获取到 {len(words)} 个单词")
+        return True
 
-    groups = split_into_groups(words, 4)
+    records = {}
+    try:
+        records = query_study_records(token, [it["voc_spelling"] for it in items])
+    except Exception as e:
+        print(f"{tag} ⚠️ 获取学习记录失败，仅按当日反馈排序: {e}")
+
+    words = sort_words_by_weakness(items, records)
+    responses = [_effective_response(it, records.get(it["voc_spelling"].lower(), {}))
+                 for it in items]
+    n_forget = responses.count("FORGET")
+    n_vague = responses.count("VAGUE")
+    n_stick = sum(1 for it in items
+                  if _has_tag(records.get(it["voc_spelling"].lower(), {}), "STICKING"))
+    n_new = sum(1 for it in items if it.get("is_new"))
+    print(f"{tag} ✅ 获取到 {len(words)} 个单词"
+          f"（忘记{n_forget}｜模糊{n_vague}｜顽固{n_stick}｜新词{n_new}，薄弱词优先入文）")
+
+    groups = split_into_groups(words)
     work_dir = tempfile.mkdtemp(prefix="momo_")
     try:
-        results = []
-        for idx, group in enumerate(groups, 1):
-            print(f"{tag} 📝 第 {idx}/4 篇（{len(group)}词）")
-            r = generate_passage(work_dir, group, idx, config, tag)
-            results.append(r)
+        n_workers = min(PASSAGE_WORKERS, len(groups))
+        print(f"{tag} 📝 共 {len(groups)} 篇（每组{len(groups[0])}词：文章嵌入≤{WORDS_PER_TEXT}词，其余复现于题干/选项；{n_workers}并发生成）")
+        results = [None] * len(groups)
+        with ThreadPoolExecutor(max_workers=n_workers) as pool:
+            futures = {
+                pool.submit(generate_passage, work_dir, group, idx + 1, config, tag): idx
+                for idx, group in enumerate(groups)
+            }
+            for future in as_completed(futures):
+                results[futures[future]] = future.result()
+
+        uncovered = [w for r in results for w in r.get("uncovered", [])]
+        print(f"{tag} 📊 单词覆盖：{len(words) - len(uncovered)}/{len(words)}"
+              + (f"，未覆盖词将列入PDF末尾清单" if uncovered else ""))
 
         print(f"{tag} 📄 生成PDF...")
-        html = build_pdf_html(results, words, config)
+        html = build_pdf_html(results, words, config, uncovered)
         pdf = html_to_pdf(html)
         print(f"{tag} ✅ PDF生成完成 ({len(pdf)//1024}KB)")
 
@@ -437,18 +692,34 @@ def process_user(user):
         print(f"{tag} ✅ 邮件发送成功！")
     except Exception as e:
         print(f"{tag} ❌ 处理失败: {e}")
+        return False
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
-    
+
     print(f"{tag} 🏁 处理完成")
+    return True
 
 
 # ===================== 主流程 =====================
+def check_config():
+    required = ("OPENAI_BASE_URL", "OPENAI_API_KEY", "OPENAI_MODEL",
+                "SMTP_HOST", "SMTP_USER", "SMTP_PASS")
+    missing = [name for name in required if not globals()[name]]
+    if missing:
+        print(f"❌ 缺少环境变量: {', '.join(missing)}")
+        sys.exit(1)
+
+
 def main():
-    users = load_users()
+    check_config()
+    try:
+        users = load_users()
+    except (json.JSONDecodeError, TypeError) as e:
+        print(f"❌ USERS 环境变量不是合法的JSON: {e}")
+        sys.exit(1)
     if not users:
         print("❌ 未配置用户，请设置 USERS 环境变量或 MAIMEMO_TOKEN + EMAIL_TO")
-        return
+        sys.exit(1)
 
     print(f"\n{'═'*60}")
     print(f"🚀 墨墨背单词 - 每日阅读生成器")
@@ -457,19 +728,27 @@ def main():
     print(f"⚙️ 并发数：{MAX_WORKERS}")
     print(f"{'═'*60}")
 
+    failed = []
     if len(users) == 1:
-        process_user(users[0])
+        if not process_user(users[0]):
+            failed.append(users[0]["email"])
     else:
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             futures = {pool.submit(process_user, u): u["email"] for u in users}
             for future in as_completed(futures):
                 email = futures[future]
                 try:
-                    future.result()
+                    if not future.result():
+                        failed.append(email)
                 except Exception as e:
                     print(f"[{mask_email(email)}] ❌ 线程异常: {e}")
+                    failed.append(email)
 
     print(f"\n{'═'*60}")
+    if failed:
+        print(f"❌ {len(failed)}/{len(users)} 个用户处理失败: {', '.join(mask_email(e) for e in failed)}")
+        print(f"{'═'*60}\n")
+        sys.exit(1)
     print("🎉 全部用户处理完成！")
     print(f"{'═'*60}\n")
 
