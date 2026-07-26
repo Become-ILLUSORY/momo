@@ -284,13 +284,25 @@ def load_json(work_dir, idx, name):
 
 
 # ===================== 核心生成步骤 (2步走) =====================
+_CJK_RE = re.compile(r'[一-鿿]')
+
+
+def _cjk_ratio(text: str) -> float:
+    return len(_CJK_RE.findall(text)) / max(len(text), 1)
+
+
 def _validate_art_trans(d: dict) -> str | None:
-    """校验文章+翻译的结构，返回问题描述；None表示通过"""
+    """校验文章+翻译的结构与语言，返回问题描述；None表示通过"""
     article = d.get("article")
     if not isinstance(article, str) or len(article.split()) < 100:
         return "article缺失或过短"
-    if not isinstance(d.get("translation"), str) or not d["translation"].strip():
+    if _cjk_ratio(article) > 0.02:
+        return "article混入了中文内容（应为纯英文文章）"
+    translation = d.get("translation")
+    if not isinstance(translation, str) or not translation.strip():
         return "translation缺失"
+    if _cjk_ratio(translation) < 0.2:
+        return "translation不是中文（疑似字段内容错位）"
     return None
 
 
@@ -306,12 +318,17 @@ def _validate_qa(d: dict) -> str | None:
         opts = q.get("options")
         if not isinstance(opts, dict) or any(not opts.get(k) for k in "ABCD"):
             return f"第{i}题选项不完整"
+        if _CJK_RE.search(str(q["question"]) + "".join(str(opts.get(k, "")) for k in "ABCD")):
+            return f"第{i}题题干或选项混入了中文（应为纯英文）"
         ans = str(q.get("answer", "")).strip().upper()
         if not ans or ans[0] not in "ABCD":
             return f"第{i}题答案无效: {q.get('answer')!r}"
         q["answer"] = ans[0]
-        if not q.get("analysis"):
+        analysis = q.get("analysis")
+        if not analysis:
             return f"第{i}题缺少解析"
+        if not _CJK_RE.search(str(analysis)):
+            return f"第{i}题解析不是中文"
     return None
 
 
@@ -343,7 +360,7 @@ def gen_article_and_translation(word_list, text_idx, config):
 
 【输出JSON格式】
 {{
-  "article": "英文文章正文，段落间用\\n\\n分隔，目标单词用**包裹",
+  "article": "纯英文文章正文（不得混入任何中文，中文翻译只放在translation字段），段落间用\\n\\n分隔，目标单词用**包裹",
   "translation": "中文翻译，逐段对应，段落间用\\n\\n分隔"
 }}"""
     return call_llm_json(prompt, config["temperature"], validator=_validate_art_trans)
