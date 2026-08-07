@@ -204,8 +204,11 @@ def _extract_json(content: str) -> dict:
         raise
 
 
-def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384,
+def call_llm_json(prompt: str, temperature: float, max_tokens: int | None = None,
                   validator=None) -> dict:
+    # 输出上限环境变量化：关思考时16384足够；保留思考(LLM_DISABLE_THINKING=0)时建议调大（如65536）
+    if max_tokens is None:
+        max_tokens = int(os.getenv("LLM_MAX_TOKENS", "16384"))
     """调用LLM并解析JSON输出。
 
     可重试：限流(429)、服务端错误(5xx)、网络异常、超时、输出截断、
@@ -304,7 +307,7 @@ def _cjk_ratio(text: str) -> float:
     return len(_CJK_RE.findall(text)) / max(len(text), 1)
 
 
-def _validate_art_trans(d: dict, max_words: int = 0) -> str | None:
+def _validate_art_trans(d: dict, max_words: int = 0, min_bold: int = 0) -> str | None:
     """校验文章+翻译的结构与语言，返回问题描述；None表示通过"""
     article = d.get("article")
     if not isinstance(article, str) or len(article.split()) < 100:
@@ -313,6 +316,11 @@ def _validate_art_trans(d: dict, max_words: int = 0) -> str | None:
         return "article混入了中文内容（应为纯英文文章）"
     if max_words and len(re.findall(r"[a-zA-Z']+", article)) > max_words:
         return f"article过长（{len(article.split())}词，上限{max_words}）"
+    if min_bold:
+        bolded = re.findall(r"\*\*(.+?)\*\*", article)
+        if len(bolded) < min_bold:
+            return (f"加粗标记不足：仅{len(bolded)}个目标单词被**包裹（要求至少{min_bold}个）。"
+                    "目标单词必须用两个星号**包裹，如 **subsidy**，这是格式硬性要求")
     translation = d.get("translation")
     if not isinstance(translation, str) or not translation.strip():
         return "translation缺失"
@@ -405,8 +413,9 @@ def gen_article_and_translation(word_list, text_idx, config):
     import re as _re
     _m = _re.search(r"(\d+)-(\d+)", config["word_count"])
     _max_wc = int(_m.group(2)) + 60 if _m else 0
+    _min_bold = max(6, int(len(word_list) * 0.6))
     return call_llm_json(prompt, config["temperature"],
-                         validator=lambda d: _validate_art_trans(d, max_words=_max_wc))
+                         validator=lambda d: _validate_art_trans(d, max_words=_max_wc, min_bold=_min_bold))
 
 
 def gen_questions_and_analysis(article, word_list, config, extra_words=()):
