@@ -46,7 +46,8 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           USERS: ${{ secrets.USERS }}
-          MAX_WORKERS: ${{ secrets.MAX_WORKERS || '3' }}
+          MAX_WORKERS: ${{ secrets.MAX_WORKERS || '2' }}
+          PASSAGE_WORKERS: ${{ secrets.PASSAGE_WORKERS || '2' }}
           MAIMEMO_TOKEN: ${{ secrets.MAIMEMO_TOKEN }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           DIFFICULTY_LEVEL: ${{ inputs.difficulty_level || '2' }}

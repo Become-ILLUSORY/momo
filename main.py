@@ -221,6 +221,7 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int | None = None
     # 默认关闭思考（OpenCode 中转实测支持；其他中转未知字段通常被忽略）
     disable_thinking = os.getenv("LLM_DISABLE_THINKING", "1") == "1"
     feedback = []  # 上次输出不合格的原因，重试时反馈给模型
+    cur_max_tokens = max_tokens  # 正文截断时翻倍配额重试
 
     last_err = "未知错误"
     for attempt in range(1, LLM_MAX_RETRIES + 1):
@@ -237,7 +238,7 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int | None = None
             "model": OPENAI_MODEL,
             "messages": messages,
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": cur_max_tokens,
             "response_format": {"type": "json_object"},
         }
         if disable_thinking:
@@ -257,6 +258,9 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int | None = None
             choice = data["choices"][0]
             if choice.get("finish_reason") == "length":
                 r = data.get("usage", {}).get("completion_tokens_details", {}).get("reasoning_tokens", 0)
+                if r == 0 and cur_max_tokens < 131072:
+                    cur_max_tokens *= 2
+                    raise _Retryable(f"输出被截断（正文超长，配额翻倍至{cur_max_tokens}重试）")
                 raise _Retryable(f"输出被截断（reasoning:{r}）")
 
             content = (choice.get("message") or {}).get("content") or ""
