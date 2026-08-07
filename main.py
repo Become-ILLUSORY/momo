@@ -50,20 +50,20 @@ def mask_email(email: str) -> str:
     return f"{masked_user}@{domain}"
 
 DIFFICULTY_CONFIG = {
-    1: {"name": "基础档", "word_count": "350-400",
+    1: {"name": "基础档", "word_count": "350-390",
         "sentence_rule": "长难句占比低于15%，从句嵌套不超过1层",
         "vocab_rule": "使用考研大纲基础释义，无生僻义",
-        "question_rule": "4道细节题+1道主旨题，干扰项简单，侧重词义识别",
+        "question_rule": "3道细节题+1道推理题+1道主旨/态度题，干扰项简单，侧重词义识别",
         "temperature": 0.5},
-    2: {"name": "标准档（英二真题难度）", "word_count": "420-470",
+    2: {"name": "标准档（英二真题难度）", "word_count": "400-440",
         "sentence_rule": "长难句占比15%-20%，从句嵌套不超过2层",
         "vocab_rule": "全文以考研大纲词汇的核心常用释义为主（约85%，对标真题），仅目标单词以外的词汇可少量使用真题高频熟词僻义（不超过10%）",
-        "question_rule": "2道细节题+1道推理题+1道例证/人物观点题+1道主旨/态度题，干扰项覆盖偷换概念、正反混淆、范围失当、因果倒置",
+        "question_rule": "按英二真题位置规律：第1题细节定位；第2-4题细节/推理为主，可穿插1道词义猜测题或例证题或人物观点题；第5题主旨/态度/推理收尾。干扰项覆盖偷换概念、过度推断、无中生有、以偏概全、正反混淆、范围失当、因果倒置、绝对化、张冠李戴",
         "temperature": 0.6},
-    3: {"name": "强化档（英二上限难度）", "word_count": "450-500",
+    3: {"name": "强化档（英二上限难度）", "word_count": "420-460",
         "sentence_rule": "长难句占比20%-25%，含嵌套从句、插入语等复杂结构",
         "vocab_rule": "仅目标单词以外的词汇可适度使用熟词僻义与一词多义（10%-15%，对标真题上限），且上下文必须提供推断词义的线索",
-        "question_rule": "2道细节题+1道推理题+1道例证题+1道主旨/态度题，干扰项迷惑性更强，正确答案对原文的改写更抽象（概括浓缩、例证抽象化为主）",
+        "question_rule": "按英二真题位置规律：第1题细节定位；第2-4题细节/推理为主，必含1道词义猜测题或例证题；第5题主旨/态度/推理收尾，正确选项对原文的改写更抽象（概括浓缩、例证抽象化为主）。干扰项迷惑性更强，偷换概念、过度推断、无中生有、以偏概全、绝对化为主",
         "temperature": 0.65},
 }
 
@@ -291,13 +291,15 @@ def _cjk_ratio(text: str) -> float:
     return len(_CJK_RE.findall(text)) / max(len(text), 1)
 
 
-def _validate_art_trans(d: dict) -> str | None:
+def _validate_art_trans(d: dict, max_words: int = 0) -> str | None:
     """校验文章+翻译的结构与语言，返回问题描述；None表示通过"""
     article = d.get("article")
     if not isinstance(article, str) or len(article.split()) < 100:
         return "article缺失或过短"
     if _cjk_ratio(article) > 0.02:
         return "article混入了中文内容（应为纯英文文章）"
+    if max_words and len(re.findall(r"[a-zA-Z']+", article)) > max_words:
+        return f"article过长（{len(article.split())}词，上限{max_words}）"
     translation = d.get("translation")
     if not isinstance(translation, str) or not translation.strip():
         return "translation缺失"
@@ -335,20 +337,29 @@ def _validate_qa(d: dict) -> str | None:
 def gen_article_and_translation(word_list, text_idx, config):
     if len(word_list) > 18:
         wc_rule = (f"{config['word_count']}词；本篇目标单词较多（{len(word_list)}个），"
-                   "词数可放宽至最多550词、段数6-8段，优先保证每个单词的语境自然典型")
+                   "词数可放宽至最多500词、段数6-8段，优先保证每个单词的语境自然典型")
     else:
-        wc_rule = f"{config['word_count']}词"
+        wc_rule = (f"{config['word_count']}词（硬性要求：写完后逐段清点，超出上限必须删减冗余修饰语，"
+                   "宁可句子紧凑也不要超词；词数不达标视为不合格）")
     prompt = f"""请根据提供的单词列表，撰写一篇考研英语二阅读理解Part A风格的文章及其中文翻译。
 
-【文章风格要求（对标英二历年真题Text）】
-1. 体裁与主题：英美外刊评论/特稿风格（The Guardian、The Atlantic社会版），背景设定在英国或美国社会。主题任选其一：社会现象与生活方式、公共政策与治理、商业经济与就业、科技对社会的影响、环境与城市、教育与心理。
-2. 词数：{wc_rule}（硬性要求，写完后自行清点，不足则扩写），分段每段约70-90词，不要输出文章标题（真题Text无标题）。
-3. 首段引入方式（任选其一，模仿真题）：具体数据开场（"Eight million ... each year"式）／具体事件或案例开场／现象对比（大众印象 vs 实际情况）／设问开场／问题警示开场。
+【文章风格要求（对标英二历年真题Text，2010-2026统计校准）】
+1. 体裁与主题：英美外刊评论/特稿风格（The Guardian、The Atlantic等社会版），背景设定在英国或美国社会。真题题材分布（按出现频率）：社会文化与生活方式（29%）> 公共政策与治理（24%）> 商业经济与就业（18%）≈ 教育心理（18%）> 环境（7%）> 科技（4%）。选题要贴近英美普通人日常关注的社会议题（如住房、就业、育儿、消费、税收、医疗、教育），避免过于专业的学术话题。主题任选其一：社会现象与生活方式、公共政策与治理、商业经济与就业、科技对社会的影响、环境与城市、教育与心理。
+2. 词数：{wc_rule}（硬性要求，写完后自行清点，不足则扩写）。真题每篇约400-440词、5-6段，每段约65-80词，不要输出文章标题（真题Text无标题）。
+3. 首段引入方式（真题以背景陈述与事件案例开场为主流，约占四成，其余手法轮换使用）：
+   - 背景陈述开场（最常用，如"The past decade has seen ..."式，客观铺陈社会现象）
+   - 具体事件或案例开场（如某人/某公司/某城市的具体事例）
+   - 具体数据开场（"Eight million ... each year"式）
+   - 现象对比（大众印象 vs 实际情况）
+   - 问题警示开场
+   - 设问开场（少用）
 4. 主体展开：背景与原因分析 → 研究结论或专家观点 → 典型案例或反方观点。全文引用2-4处虚构但合理的研究、机构、专家，使用真题固定引用格式：
    - "says [人名], a [职位] at [机构]" / "said [人名], chief executive of [机构]"
    - "according to a survey by [机构]" / "a 2024 study of [样本] found that ..."
+   - 学者专著式（真题高频，如"Sociologist Catherine Kohler Riessman reports in her new book Divorce Talk that ..."）："[职称] [人名] reports in her/his new book [书名] that ..."
+   - "experts reckon that ..."（真题常用）
    引用要专家观点与数据/民调混合，不要全是同一种。
-5. 结尾方式（任选其一）：趋势预判／呼吁行动／专家建议／开放式问题／作者态度确认。行文客观但隐含作者态度与倾向，为推理题和态度题留出命题空间。
+5. 结尾方式（真题以作者态度确认为主，占两成以上，其次为呼吁行动、专家建议、趋势预判、开放式问题）：作者态度确认／呼吁行动／专家建议／趋势预判／开放式问题。行文客观但隐含作者态度与倾向，为推理题和态度题留出命题空间。
 6. 语言难度：{config['sentence_rule']}；{config['vocab_rule']}。
 7. 目标单词使用规则（最高优先级，本文的核心目的是强化记忆这些单词）：
    - 必须自然融入所有给定的目标单词，每个单词用 **加粗** 标记，允许必要的语法变形（时态、单复数、词性派生）。
@@ -363,7 +374,12 @@ def gen_article_and_translation(word_list, text_idx, config):
   "article": "纯英文文章正文（不得混入任何中文，中文翻译只放在translation字段），段落间用\\n\\n分隔，目标单词用**包裹",
   "translation": "中文翻译，逐段对应，段落间用\\n\\n分隔"
 }}"""
-    return call_llm_json(prompt, config["temperature"], validator=_validate_art_trans)
+    # 词数上限 = 范围上限 + 60（容忍小幅超出；真机模型若不守词数会触发重试）
+    import re as _re
+    _m = _re.search(r"(\d+)-(\d+)", config["word_count"])
+    _max_wc = int(_m.group(2)) + 60 if _m else 0
+    return call_llm_json(prompt, config["temperature"],
+                         validator=lambda d: _validate_art_trans(d, max_words=_max_wc))
 
 
 def gen_questions_and_analysis(article, word_list, config, extra_words=()):
@@ -378,23 +394,27 @@ def gen_questions_and_analysis(article, word_list, config, extra_words=()):
 【文章内容】
 {article}
 
-【题型与顺序】
+【题型与顺序（对标2010-2026英二真题统计规律）】
 1. 题型分配：{config['question_rule']}。
-2. 5道题按文章行文顺序命制，且考查层次由表及里递进：细节 → 推理/隐含 → 例证或观点 → 建议/主旨。最后一题考查末段推论或全文主旨/作者态度。
+2. 位置规律（真题统计）：第1题以细节定位为主（真题75%）；第2-4题细节题与推理题交替为主，可穿插1道词义猜测题（真题13/17年出现）或例证功能题或人物观点题；第5题以主旨标题/作者态度/推理判断收尾（真题66%）。5道题按文章行文顺序命制，考查层次由表及里递进。
+3. 每篇最多1道是非判断题（"Which of the following is NOT true?"式），真题仅2010年出现过，非必需。
 
 【题干要求】
-真题题干分陈述补全型与疑问句型两类，5道题中两类都要出现，且不得5道题都用同一句式。从下列真题句式中选用：
-- 细节题："According to Paragraph N, ..." / "What is true about ...?" / "Compared with ..., today's ..." / "One reason for ... is that ..."
-- 推理/隐含题："It can be inferred/learned from Paragraph N that ..." / "It is implied in Paragraph N that ..."
+真题题干以陈述补全型为主（真题87%），疑问句不超过1道（真题13%）。从下列真题句式中选用：
+- 细节题："According to Paragraph N, ..."（真题最高频）/"According to the author, ..."（真题高频）/"What is true about ...?" / "Compared with ..., today's ..." / "One reason for ... is that ..."
+- 推理/隐含题："It can be learned from Paragraph N that ..."（真题高频）/"It can be inferred that ..." / "It is implied in Paragraph N that ..." / "From the text we know that ..."
+- 词义猜测题（如有）："The word \\"X\\" (Line N, Para. M) is closest in meaning to" / "Judging from the context, the phrase \\"X\\" (Line N, Para. M) most probably means" —— 必须标注真实的段号和该词在文章中的行号（自行数行，近似即可），X为文中原词原形
 - 例证/数据功能题："... is mentioned to show ..." / "The statistics in Paragraph N are cited to ..." / "The example of ... illustrates ..."
 - 人物观点题："According to [专家名], ..." / "[专家名] would agree that ..."
 - 态度题："The author's attitude toward ... is ..." / "What does the author fear about ...?"
-- 主旨/标题题："The most suitable title for this text would be ..." / "Which of the following would be the best title for the text?"
+- 主旨/标题题："The most suitable title for this text would be ..." / "Which of the following would be the most appropriate title for the text?"（真题用could/would表示揣测，不用is/will）
 
 【选项要求】
 1. 四个选项语法结构平行（同一题内四项同构，如均为动词短语、均为名词短语或均为"would ..."结构），长度差不超过6词，避免正确答案因长度突出。
-2. 正确答案写法（真题规律）：中等长度（约6-12词），使用概括性、上位层面的表述，不复现原文的具体细节词。改写手法：同义替换、上位概念提取、数据转现象描述（如"23%晚点"→"晚点很常见"）、具体案例泛化、反向表述。不得照抄原文整句。
-3. 干扰项必须基于文章信息设计（不可凭空捏造无关内容），手法从以下真题常见陷阱中选取：偷换概念、正反混淆、范围失当（过度概括或过度具体）、因果倒置、部分真实（文中提及但非答案要点）、过度推断（超出原文因果链）、无中生有。迷惑强度遵循题型分配中的难度要求。
+2. 正确答案写法（真题规律）：中等长度（约6-12词），使用概括性、上位层面的表述，不复现原文的具体细节词。改写手法：同义替换（真题最主流）、上位概念提取、数据转现象描述（如"23%晚点"→"晚点很常见"）、具体案例泛化、反向表述。不得照抄原文整句。
+3. 干扰项必须基于文章信息设计（不可凭空捏造无关内容），手法从以下真题十类陷阱中选取（按真题出现频率排序）：
+   偷换概念（最常用）、过度推断、无中生有、以偏概全、范围失当（过度概括或过度具体）、正反混淆、绝对化（only/never/all等）、张冠李戴（把A的特征安到B头上）、部分真实（文中提及但非答案要点）、因果倒置。
+   每道干扰项题必须能指出它用的哪种手法，迷惑强度遵循题型分配中的难度要求。
 4. 5道题的正确答案在A/B/C/D中尽量均衡分布，不得出现3道及以上连续相同答案。
 
 【解析要求】

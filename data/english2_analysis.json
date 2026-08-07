@@ -1,0 +1,2898 @@
+{
+ "2010": {
+  "year": 2010,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "艺术市场衰退",
+    "domain": "经济商业",
+    "source_style": "杂志特稿",
+    "opening": "事件案例开场：The longest bull run in a century of art-market history ended on a dramatic note with a sale of 56 works by Damien Hirst.",
+    "citation": [
+     "reckons Clare McAndrew, founder of Arts Economics, a research firm",
+     "says: 'I'm pretty confident we're at the bottom.' (Edward Dolman, Christie's chief executive)"
+    ],
+    "closing": "趋势预判：waiting for confidence to return.",
+    "qtypes": [
+     "细节定位",
+     "词义猜测",
+     "是非判断",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "In the first paragraph, ... was referred to as ... because",
+     "By saying '...', the author suggests that",
+     "Which of the following statements is NOT true?",
+     "The three Ds mentioned in the last paragraph are",
+     "The most appropriate title for this text could be"
+    ],
+    "q_opening": [
+     "In",
+     "By",
+     "Which",
+     "The",
+     "The"
+    ],
+    "correct_pattern": "同义替换、反向表述、内容概括",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "无中生有",
+     "以偏概全",
+     "张冠李戴"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "夫妻沟通差异",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "事件案例开场：I was addressing a small gathering in a suburban Virginia living room - a women's group that had invited men to join them.",
+    "citation": [
+     "observed by political scientist Andrew Hacker",
+     "Sociologist Catherine Kohler Riessman reports in her new book Divorce Talk that ..."
+    ],
+    "closing": "作者态度确认：In short, the image that best represents the current crisis is the stereotypical cartoon scene...",
+    "qtypes": [
+     "细节定位",
+     "词义猜测",
+     "是非判断",
+     "主旨标题",
+     "写作目的"
+    ],
+    "stem_forms": [
+     "What is most wives' main expectation of their husbands?",
+     "Judging from the context, the phrase '...' most probably means",
+     "All of the following are true EXCEPT",
+     "Which of the following can best summarize the main idea of this text?",
+     "In the following part immediately after this text, the author will most probably focus on"
+    ],
+    "q_opening": [
+     "What",
+     "Judging",
+     "All",
+     "Which",
+     "In"
+    ],
+    "correct_pattern": "同义替换、内容概括、反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "消费习惯的塑造",
+    "domain": "经济商业",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述：Over the past decade, many companies had perfected the art of creating automatic behaviors - habits - among consumers.",
+    "citation": [
+     "said Dr. Curtis, the director of the Hygiene Center at the London School of Hygiene & Tropical Medicine",
+     "said Carol Berning, a consumer psychologist who recently retired from Procter & Gamble"
+    ],
+    "closing": "专家建议：As this new science of habit has emerged, controversies have erupted when the tactics have been used to sell questionable beauty creams or unhealthy foods.",
+    "qtypes": [
+     "细节定位",
+     "例证功能",
+     "是非判断",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "According to Dr. Curtis, habits like hand washing with soap",
+     "Bottled water, chewing gum and skin moisturizers are mentioned in Paragraph 5 so as to",
+     "Which of the following does NOT belong to products that help create people's habits?",
+     "From the text we know that some of consumers' habits are developed due to",
+     "The author's attitude toward the influence of advertisement on people's habits is"
+    ],
+    "q_opening": [
+     "According",
+     "Bottled",
+     "Which",
+     "From",
+     "The"
+    ],
+    "correct_pattern": "同义替换、具体案例泛化",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "绝对化",
+     "部分真实"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "美国陪审团制度",
+    "domain": "公共政策",
+    "source_style": "学术报道",
+    "opening": "背景陈述：Many Americans regard the jury system as a concrete expression of crucial democratic values, including the principles that...",
+    "citation": [
+     "Although the Supreme Court of the United States had prohibited intentional racial discrimination in jury selection as early as the 1880 case of Strauder v. West Virginia"
+    ],
+    "closing": "作者态度确认：...the text centers on its tradition and development.",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "From the principles of the US jury system, we learn that",
+     "The practice of selecting so-called elite jurors prior to 1968 showed",
+     "Even in the 1960s, women were seldom on the jury list in some states because",
+     "After the Jury Selection and Service Act was passed,",
+     "In discussing the US jury system, the text centers on"
+    ],
+    "q_opening": [
+     "From",
+     "The",
+     "Even",
+     "After",
+     "In"
+    ],
+    "correct_pattern": "同义替换、内容概括",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "绝对化"
+    ]
+   }
+  ]
+ },
+ "2011": {
+  "year": 2011,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "外部董事离职风波",
+    "domain": "经济商业",
+    "source_style": "报纸评论",
+    "opening": "事件案例开场",
+    "opening_excerpt": "Ruth Simmons joined Goldman Sachs's board as an outside director in January",
+    "citation": [
+     "The researchers from Ohio University used a database that covered more than 10,000 firms...",
+     "The most likely reason for departing a board was age, so the researchers concentrated on those \"surprise\" disappearances...",
+     "They found that after a surprise departure, the probability that the company will subsequently have to restate earnings increased by nearly 20%."
+    ],
+    "closing": "专家建议与类比警示",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, Ms. Simmons was criticized for ...",
+     "We learn from Paragraph 2 that outside directors are supposed to be ...",
+     "According to the researchers from Ohio University, after an outside director's surprise departure, the firm is likely to ...",
+     "It can be inferred from the last paragraph that outside directors ...",
+     "The author's attitude toward the role of outside directors is ..."
+    ],
+    "q_opening": [
+     "According",
+     "We",
+     "According",
+     "It",
+     "The"
+    ],
+    "correct_pattern": "同义替换与原文直接对应",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "报纸业危机与转型",
+    "domain": "社会文化",
+    "source_style": "报纸评论",
+    "opening": "设问开场",
+    "opening_excerpt": "Whatever happened to the death of newspaper? A year ago the end seemed near.",
+    "citation": [
+     "The American Society of News Editors reckons that 13,500 newsroom jobs have gone since 2007...",
+     "Fully 87% of their revenues came from advertising in 2008, according to the Organization for Economic Cooperation & Development (OECD)."
+    ],
+    "closing": "作者态度确认（辩证评价）",
+    "qtypes": [
+     "词义猜测",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "By saying \"Newspapers like ... their own doom\" (Lines 3-4, Para. 1), the author indicates that newspaper ...",
+     "Some newspapers refused delivery to distant suburbs probably because ...",
+     "Compared with their American counterparts, Japanese newspapers are much more stable because they ...",
+     "What can be inferred from the last paragraph about the current newspaper business?",
+     "The most appropriate title for this text would be ..."
+    ],
+    "q_opening": [
+     "By",
+     "Some",
+     "Compared",
+     "What",
+     "The"
+    ],
+    "correct_pattern": "同义替换与概括归纳",
+    "distractor_techs": [
+     "偷换概念",
+     "绝对化",
+     "以偏概全",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "战后住宅设计简约风",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述",
+    "opening_excerpt": "We tend to think of the decades immediately following World War II as a time of prosperity and growth...",
+    "citation": [
+     "The phrase \"less is more\" was actually first popularized by a German, the architect Ludwig Mies van der Rohe...",
+     "In his Case Study House, Ralph everyday life- few American families acquired helicopters, though most eventually got clothes dryers...",
+     "The \"Case Study Houses\" commissioned from talented modern architects by California Arts & Architecture magazine between 1945 and 1962..."
+    ],
+    "closing": "综合概括与影响评述",
+    "qtypes": [
+     "推理判断",
+     "推理判断",
+     "细节定位",
+     "是非判断",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "The postwar American housing style largely reflected the Americans' ...",
+     "Which of the following can be inferred from Paragraph 3 about Bauhaus?",
+     "Mies held that elegance of architectural design ...",
+     "What is true about the apartments Mies built on Chicago's Lake Shore Drive?",
+     "What can we learn about the design of the \"Case Study House\"?"
+    ],
+    "q_opening": [
+     "The",
+     "Which",
+     "Mies",
+     "What",
+     "What"
+    ],
+    "correct_pattern": "同义替换与原文细节对应",
+    "distractor_techs": [
+     "张冠李戴",
+     "偷换概念",
+     "正反混淆",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "欧盟危机与未来博弈",
+    "domain": "公共政策",
+    "source_style": "观点专栏",
+    "opening": "设问开场",
+    "opening_excerpt": "Will the European Union make it? The question would have sounded strange not long ago.",
+    "citation": [
+     "Figures close to the France government have murmured, euro-zone members should agree to some fiscal and social harmonization...",
+     "Germany thinks the euro must be saved by stricter rules on borrowing spending and competitiveness, backed by quasi-automatic sanctions..."
+    ],
+    "closing": "作者态度确认（乐观）",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "The EU is faced with so many problems that ...",
+     "The debate over the EU's single currency is stuck because the dominant powers ...",
+     "To solve the euro problem, Germany proposed that ...",
+     "The French proposal of handling the crisis implies that ...",
+     "Regarding the future of the EU, the author seems to feel ..."
+    ],
+    "q_opening": [
+     "The",
+     "The",
+     "To",
+     "The",
+     "Regarding"
+    ],
+    "correct_pattern": "同义替换与原文直接对应",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "绝对化"
+    ]
+   }
+  ]
+ },
+ "2012": {
+  "year": 2012,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "家庭作业政策",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": "背景陈述，Homework has never been terribly popular with students and even many parents",
+    "citation": [],
+    "closing": "呼吁行动",
+    "qtypes": [
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "It is implied in paragraph N that ...",
+     "L.A. Unified has made the rule about homework mainly because ...",
+     "According to Paragraph N, one problem with the policy is that ...",
+     "As mentioned in Paragraph N, a key question unanswered about homework is whether ...",
+     "A suitable title for this text could be ..."
+    ],
+    "q_opening": [
+     "It",
+     "L.A.",
+     "According",
+     "As",
+     "A"
+    ],
+    "correct_pattern": "同义替换/主题概括",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "绝对化",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "性别色彩与消费主义",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "对比现象，Pretty in pink: adult women do not remember being so obsessed with the colour",
+    "citation": [
+     "according to Jo Paoletti an associate professor of American Studies",
+     "according to Daniel Cook, a historian of childhood consumerism"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "词义猜测",
+     "是非判断",
+     "推理判断",
+     "细节定位",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "By saying \"...\" (line N, Para N), the author means ...",
+     "According to Paragraph N, which of the following is true?",
+     "The author suggests that ... was much influenced by ...",
+     "We may learn from Paragraph N that department stores were advised ...",
+     "It can be concluded that ..."
+    ],
+    "q_opening": [
+     "By",
+     "According",
+     "The",
+     "We",
+     "It"
+    ],
+    "correct_pattern": "同义替换/反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "张冠李戴",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "基因专利之争",
+    "domain": "经济商业",
+    "source_style": "杂志特稿",
+    "opening": "事件案例开场，In 2010.a federal judge shook America's biotech industry to its core.",
+    "citation": [
+     "arguing that an isolated DNA molecule is no less a product of nature",
+     "explains Hans Sartor, a lawyer for the BIO"
+    ],
+    "closing": "趋势预判",
+    "qtypes": [
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "词义猜测",
+     "态度"
+    ],
+    "stem_forms": [
+     "It can be learned from paragraph N that ...",
+     "Those who are against gene patents believe that ...",
+     "According to Hans Sartor, companies are eager to win patents for ...",
+     "By saying \"...\" (line N, para N), the author means that ...",
+     "Generally speaking, the author's attitude toward ... is ..."
+    ],
+    "q_opening": [
+     "It",
+     "Those",
+     "According",
+     "By",
+     "Generally"
+    ],
+    "correct_pattern": "同义替换/概括转述",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "部分真实",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "经济衰退影响",
+    "domain": "经济商业",
+    "source_style": "报纸评论",
+    "opening": "问题警示，The great recession may be over, but this era of high joblessness is probably beginning.",
+    "citation": [
+     "the economic historian Benjamin Friedman argues that",
+     "The research of Till Von Wachter, the economist in Columbia University, suggests that"
+    ],
+    "closing": "开放式问题",
+    "qtypes": [
+     "词义猜测",
+     "推理判断",
+     "推理判断",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "By saying \"...\" (Line N, Para N) the author suggest that ...",
+     "According to Paragraph N, the recession has made people ...",
+     "Benjamin Friedman believed that economic recession may ...",
+     "The research of Till Von Wachter suggests that in recession graduates from elite universities ...",
+     "The author thinks that the influence of hard times on society is ..."
+    ],
+    "q_opening": [
+     "By",
+     "According",
+     "Benjamin",
+     "The",
+     "The"
+    ],
+    "correct_pattern": "同义替换/反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "过度推断",
+     "绝对化",
+     "无中生有"
+    ]
+   }
+  ]
+ },
+ "2013": {
+  "year": 2013,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "平均主义终结与就业教育",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "事件案例开场：In an essay entitled \"Making It in America,\" the author Adam Davidson relates a joke from cotton country...",
+    "citation": [
+     "relates a joke: 'the author Adam Davidson relates a joke from cotton country'",
+     "notes: 'As Davidson notes, \"In the 10 years ending in 2009...\"'"
+    ],
+    "closing": "呼吁行动：强调必须通过教育支持法案",
+    "qtypes": [
+     "例证功能",
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "The joke in Paragraph 1 is used to illustrate ...",
+     "According to Paragraph 3, to be a successful employee, one has to ...",
+     "The quotation in Paragraph 4 explains that ...",
+     "According to the author, to reduce unemployment, the most important is ...",
+     "Which of the following would be the most appropriate title for the text?"
+    ],
+    "q_opening": [
+     "The joke",
+     "According to",
+     "The quotation",
+     "According to",
+     "Which"
+    ],
+    "correct_pattern": "上位概括/同义替换/具体案例泛化",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "过度推断",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "移民分类与过境鸟",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "背景陈述开场：A century ago, the immigrants from across the Atlantic included settlers and sojourners.",
+    "citation": [
+     "举例说明: 'About a quarter of all Italia immigrants, for example, eventually returned to Italy'",
+     "历史称呼: 'They even had an affectionate nickname, \"uccelli i passaggio,\" birds of passage.'"
+    ],
+    "closing": "呼吁行动：需要新态度，开放中间地带",
+    "qtypes": [
+     "词义猜测",
+     "推理判断",
+     "细节定位",
+     "人物观点",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "\"Birds of passage\" refers to those who ...",
+     "It is implied in paragraph 2 that the current immigration system in the US ...",
+     "According to the author, today's birds of passage want ...",
+     "The author suggests that the birds of passage today should be treated ...",
+     "Which is the best title of the passage?"
+    ],
+    "q_opening": [
+     "\"Birds",
+     "It is",
+     "According to",
+     "The author",
+     "Which"
+    ],
+    "correct_pattern": "同义替换/反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "范围失当",
+     "张冠李戴"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "快速决策与自我控制",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": "问题警示开场：Scientists have found that although we are prone to snap overreactions...",
+    "citation": [
+     "研究发现: 'Psychologists at the University of Toronto found that viewing a fast-food logo...'",
+     "专家解释: 'John Gottman, the marriage expert, explains that...'"
+    ],
+    "closing": "作者态度确认：乐观地认为能克服快速反应趋势",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "词义猜测",
+     "态度"
+    ],
+    "stem_forms": [
+     "The time needed in making decisions may ...",
+     "Our reaction to a fast-food logo shows that snap decisions ...",
+     "To reverse the negative influences of snap decisions, we should ...",
+     "John Gottman says that reliable snap reaction are based on ...",
+     "The author's attitude toward reversing the high-speed trend is ..."
+    ],
+    "q_opening": [
+     "The time",
+     "Our reaction",
+     "To reverse",
+     "John",
+     "The author's"
+    ],
+    "correct_pattern": "同义替换/数据转现象",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "过度推断",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "欧洲职场性别平等与配额",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": "对比现象开场：Europe is not a gender-equality heaven. In particular, the corporate workplace...",
+    "citation": [
+     "人物引用: 'Reding said recently. \"But I like what the quotas do.\"'",
+     "数据引用: 'women hold only 14 percent of positions on Europe corporate boards'"
+    ],
+    "closing": "作者态度确认：支持配额，认为需要临时强制公平",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "人物观点",
+     "态度",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "In the European corporate workplace, generally ...",
+     "The European Union's intended legislation is ...",
+     "According to Reding, quotas may help women ...",
+     "The author's attitude toward Reding's appeal is one of ...",
+     "Women entering top management become headlines due to the lack of ..."
+    ],
+    "q_opening": [
+     "In the",
+     "The European",
+     "According to",
+     "The author's",
+     "Women"
+    ],
+    "correct_pattern": "同义替换/具体案例泛化/反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "范围失当",
+     "过度推断"
+    ]
+   }
+  ]
+ },
+ "2014": {
+  "year": 2014,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "金钱与幸福消费",
+    "domain": "社会文化",
+    "source_style": "书评/观点专栏",
+    "opening": "事件案例开场：What would you do with 590m? This is now a question for Gloria Mackenzie...",
+    "citation": [
+     "say Ms Dumn and Mr Norton, like interesting trips...",
+     "says Epley. 'It's a reflection simply of people generally thinking well of themselves.'",
+     "says Catalina Toma of Wisconsin-Madison University..."
+    ],
+    "closing": "作者态度确认：But most people will come away from this book believing it was money well spent.",
+    "qtypes": [
+     "细节定位",
+     "态度",
+     "例证功能",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "According to Dumn and Norton, which of the following is the most rewarding purchase?",
+     "The author's attitude toward Americans' watching TV is",
+     "Macrib is mentioned in paragraph 3 to show that",
+     "According to the last paragraph, Happy Money",
+     "This text mainly discusses how to"
+    ],
+    "q_opening": [
+     "According",
+     "The",
+     "Macrib",
+     "According",
+     "This"
+    ],
+    "correct_pattern": "同义替换、具体化例证、作者观点概括",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "以偏概全",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "自我提升心理效应",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": "背景陈述：An article in Scientific American has pointed out that empirical research says that...",
+    "citation": [
+     "Social psychologists have amassed oceans of research...",
+     "says Epley. 'It's a reflection simply of people generally thinking well of themselves.'",
+     "says Catalina Toma of Wisconsin-Madison University..."
+    ],
+    "closing": "作者态度确认/专家建议：It's not that people's profiles are dishonest, says Catalina Toma...",
+    "qtypes": [
+     "细节定位",
+     "词义猜测",
+     "人物观点",
+     "词义猜测",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to the first paragraph, social psychologist have found that",
+     "Visual recognition is believed to be people's",
+     "Epley found that people with higher self-esteem tended to",
+     "The word \"Viscerally\"(Line 2,para.5) is closest in meaning to",
+     "It can be inferred that Facebook is selfenhancer's paradise because people can"
+    ],
+    "q_opening": [
+     "According",
+     "Visual",
+     "Epley",
+     "The",
+     "It"
+    ],
+    "correct_pattern": "同义替换、原文转述、推理结论",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "张冠李戴",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "人机竞争与工作未来",
+    "domain": "经济商业",
+    "source_style": "杂志特稿",
+    "opening": "问题警示：The concept of man versus machine is at least as old as the industrial revolution...",
+    "citation": [
+     "says John Hagel, author of The Power of Pull...",
+     "As Hagel notes, Brynjolfsson and McAfee indeed touched on this point...",
+     "Hagel says we have designed jobs in the U.S. that tend to be..."
+    ],
+    "closing": "呼吁行动/趋势预判：We need to reframe race against the machine as race with the machine...",
+    "qtypes": [
+     "细节定位",
+     "人物观点",
+     "人物观点",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "According to the first paragraph, economic downturns would",
+     "The authors of Race Against the Machine argue that",
+     "Hagel argues that jobs in the U.S. are often",
+     "According to the last paragraph, Brynjolfsson and McAfee discussed",
+     "Which of the following could be the most appropriate title for the text?"
+    ],
+    "q_opening": [
+     "According",
+     "The",
+     "Hagel",
+     "According",
+     "Which"
+    ],
+    "correct_pattern": "同义替换、观点概括、标题归纳",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "过度推断",
+     "无中生有",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "住房政策与基础设施",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": "现象对比开场：When the government talks about infrastructure contributing to the economy the focus is usually on roads...",
+    "citation": [
+     "The communities minister, Don Foster, has hinted that...",
+     "Evidence shows that 60,000 extra new homes could be built...",
+     "The Labour party has recently announced that...",
+     "The housing sector needs to accept that..."
+    ],
+    "closing": "作者态度确认/呼吁行动：While the government's commitment to long-term funding may have changed...",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "The author believes that the housing sector",
+     "It can be learned that affordable housing has",
+     "According to Paragraph 5, George Osborne may",
+     "It can be inferred that a stable rental environment would",
+     "The author believes that after 2015, the government may."
+    ],
+    "q_opening": [
+     "The",
+     "It",
+     "According",
+     "It",
+     "The"
+    ],
+    "correct_pattern": "同义替换、细节推理、作者观点转述",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "过度推断",
+     "无中生有",
+     "部分真实"
+    ]
+   }
+  ]
+ },
+ "2015": {
+  "year": 2015,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "家庭与工作压力对比",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": {
+     "method": "对比现象",
+     "first_sentence": "A new study suggests that contrary to most surveys, people are actually more stressed at hom than at work."
+    },
+    "citation": [
+     "According to a new study...",
+     "writes one of the researchers, Sarah Damske"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "人物观点",
+     "词义猜测",
+     "词义猜测",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, ...",
+     "According to Damaske, who are likely to ...",
+     "The blurring of working women's roles refers to the fact that ...",
+     "The word \"moola\" (Line4, Para4) most probably means ...",
+     "The home front differs from the workplace in that ..."
+    ],
+    "q_opening": [
+     "According",
+     "According",
+     "The",
+     "The",
+     "The"
+    ],
+    "correct_pattern": "同义替换、概括",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "无中生有",
+     "部分真实"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "第一代大学生教育差距",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": {
+     "method": "背景陈述",
+     "first_sentence": "For years, studies have found that first-generation college students - those who do not have a parent with a college degree- lag other students on a range of education achievement factors."
+    },
+    "citation": [
+     "according to the depressing beginning of a paper forthcoming in the journal Psychological Science.",
+     "They cite past research by several authors..."
+    ],
+    "closing": "开放式问题",
+    "qtypes": [
+     "细节定位",
+     "人物观点",
+     "细节定位",
+     "人物观点",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Recruiting more first-generation students has ...",
+     "The author of the research article are optimistic because ...",
+     "The study suggests that most first-generation students ...",
+     "The author of the paper believe that first-generation students ...",
+     "We may infer from the last paragraph that ..."
+    ],
+    "q_opening": [
+     "Recruiting",
+     "The",
+     "The",
+     "The",
+     "We"
+    ],
+    "correct_pattern": "同义替换、概括",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "无中生有",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "办公室语言变化",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": {
+     "method": "背景陈述",
+     "first_sentence": "There is no question that the speech of the American office is changing."
+    },
+    "citation": [
+     "In a recent paper, Professor Nancy Koehn of Harvard Business School noted that...",
+     "said Khurana."
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "人物观点",
+     "推理判断",
+     "是非判断"
+    ],
+    "stem_forms": [
+     "According to Naney Koehn, office language has become ...",
+     "\"Team\"-oriented corporate vocabulary is closely related to ...",
+     "Khurana believes that the importation of terminology aims to ...",
+     "It can be inferred that Lean In ...",
+     "Which of the following statements is true about office speak?"
+    ],
+    "q_opening": [
+     "According",
+     "\"Team\"",
+     "Khurana",
+     "It",
+     "Which"
+    ],
+    "correct_pattern": "同义替换、概括",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "无中生有",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "美国就业与医保关系",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": {
+     "method": "数据开场",
+     "first_sentence": "Many people talked of the 288,000 new jobs the Labor Department reported for June, along with the drop in the unemployment rate to 6.1 percent, as good news."
+    },
+    "citation": [
+     "the Labor Department reported for June",
+     "according to the Labor Department"
+    ],
+    "closing": "趋势预判",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "Which part of the jobs picture are neglected?",
+     "Many people work part-time because they ...",
+     "Involuntary part-time employment in the US ...",
+     "It can be learned that with Obamacare, ...",
+     "The text mainly discusses ..."
+    ],
+    "q_opening": [
+     "Which",
+     "Many",
+     "Involuntary",
+     "It",
+     "The"
+    ],
+    "correct_pattern": "同义替换、概括",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "范围失当",
+     "无中生有"
+    ]
+   }
+  ]
+ },
+ "2016": {
+  "year": 2016,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "青少年编程教育",
+    "domain": "教育心理",
+    "source_style": "观点专栏",
+    "opening": "背景陈述，'It's true that high-school coding classes aren't essential for learning computer science in college.'",
+    "citation": [
+     "said Tom Cortina, the assistant dean at Carnegie Mellon's School of Computer Science",
+     "said Victoria Friedman, an instructor",
+     "said Deborah Seehorn, an education consultant for the state of North Carolina"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "人物观点",
+     "细节定位",
+     "人物观点",
+     "推理判断",
+     "词义猜测"
+    ],
+    "stem_forms": [
+     "Cortina holds that early exposure to computer science makes it easier to ______.",
+     "In delivering lessons for high-schoolers, Flatiron has considered their ______.",
+     "Deborah Seehorn believes that the skills learned at Flatiron will ______.",
+     "According to the last paragraph, Flatiron students are expected to ______.",
+     "The word 'coax' (Line 4, Para. 6) is closest in meaning to ______."
+    ],
+    "q_opening": [
+     "Cortina",
+     "In",
+     "Deborah",
+     "According",
+     "The"
+    ],
+    "correct_pattern": "同义替换，将原文具体表述概括为抽象概念或同义表达",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "草原松鸡保护政策",
+    "domain": "环境",
+    "source_style": "报纸评论",
+    "opening": "具体数据开场，'Biologists estimate that as many as 2 million lesser prairie chickens – a kind of bird living on stretching grasslands – once lent red to the often grey landscape of the midwestern and southwestern United States.'",
+    "citation": [
+     "said USFWS Director Daniel Ashe",
+     "says biologist Jay Lininger"
+    ],
+    "closing": "开放式问题",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "The major reason for listing the lesser prairie chicken as threatened is ______.",
+     "The 'threatened' tag disappointed some environmentalists in that it ______.",
+     "It can be learned from Paragraph 3 that unintentional harm-doers will not be prosecuted if they ______.",
+     "According to Ashe, the leading role in managing the species is ______.",
+     "Jay Lininger would most likely support ______."
+    ],
+    "q_opening": [
+     "The",
+     "The",
+     "It",
+     "According",
+     "Jay"
+    ],
+    "correct_pattern": "同义替换，将原文具体表述概括为抽象概念或同义表达",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "张冠李戴",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "阅读时间管理困境",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "问题警示，'That everyone's too busy these days is a cliché. But one specific complaint is made especially mournfully: There's never any time to read.'",
+    "citation": [
+     "Tim Parks, a novelist and critic, writes",
+     "writes Gary Eberle in his book Sacred Time",
+     "Eberle notes"
+    ],
+    "closing": "专家建议",
+    "qtypes": [
+     "推理判断",
+     "词义猜测",
+     "人物观点",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "The usual time-management techniques don't work because ______.",
+     "The 'empty bottles' metaphor illustrates that people feel a pressure to ______.",
+     "Eberle would agree that scheduling regular times for reading helps ______.",
+     "'Carry a book with you at all times' can work if ______.",
+     "The best title for this text could be ______."
+    ],
+    "q_opening": [
+     "The",
+     "The",
+     "Eberle",
+     "Carry",
+     "The"
+    ],
+    "correct_pattern": "同义替换，将原文具体表述概括为抽象概念或同义表达",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "以偏概全",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "年轻一代成功观差异",
+    "domain": "社会文化",
+    "source_style": "报纸评论",
+    "opening": "事件案例开场，'Against a backdrop of drastic changes in economy and population structure, younger Americans are drawing a new 21st-century road map to success, a latest poll has found.'",
+    "citation": [
+     "a latest poll has found",
+     "the survey found",
+     "says Pete Schneider"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "是非判断"
+    ],
+    "stem_forms": [
+     "One cross-generation mark of a successful life is ______.",
+     "It can be learned from Paragraph 3 that young people tend to ______.",
+     "The priorities and expectations defined by the young will ______.",
+     "Both young and old agree that ______.",
+     "Which of the following is true about Schneider?"
+    ],
+    "q_opening": [
+     "One",
+     "It",
+     "The",
+     "Both",
+     "Which"
+    ],
+    "correct_pattern": "同义替换，将原文具体表述概括为抽象概念或同义表达",
+    "distractor_techs": [
+     "偷换概念",
+     "正反混淆",
+     "范围失当",
+     "无中生有"
+    ]
+   }
+  ]
+ },
+ "2017": {
+  "year": 2017,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "公园跑与奥运遗产对比",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": "具体数据开场",
+    "opening_excerpt": "Every Saturday morning, at 9 am, more than 50,000 runners set off",
+    "citation": [
+     "says X, a Y at Z 格式: 无直接引用，但包含官方数据引述",
+     "official retrospections continue as to why London 2012 failed",
+     "planning documents pledged that..."
+    ],
+    "closing": "建议提出",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "人物观点",
+     "态度"
+    ],
+    "stem_forms": [
+     "According to Paragraph1, ...",
+     "The author believes that ...",
+     "... in that it",
+     "With regard to ..., the author holds that governments should",
+     "The author's attitude to ... is"
+    ],
+    "q_opening": [
+     "According",
+     "The",
+     "Parkrun",
+     "With",
+     "The"
+    ],
+    "correct_pattern": "同义替换/概括性表述，如'gained great popularity'对应'50,000 runners, 400 events'",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "范围失当",
+     "部分真实",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "父母屏幕使用与亲子互动",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述",
+    "opening_excerpt": "With so much focus on children's use of screen, it's easy for parents to forget about their own screen use.",
+    "citation": [
+     "says Jenny Radesky in her study of digital play",
+     "Radesky cites the 'still face experiment' devised by developmental psychologist Ed Tronick",
+     "says Radesky",
+     "Tronick himself is concerned that..."
+    ],
+    "closing": "专家观点总结",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "例证功能",
+     "人物观点",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "According to Jeny Radesky, ... are designed to",
+     "Radesky's food-testing exercise shows that ...",
+     "Radesky's cites the 'still face experiment' to show that",
+     "The oppressive ideology mentioned by Tronick requires parents to",
+     "According to Tronick, ... may"
+    ],
+    "q_opening": [
+     "According",
+     "Radesky's",
+     "Radesky's",
+     "The",
+     "According"
+    ],
+    "correct_pattern": "原文信息直接替换，如'absorb user attention'对应'designed to really suck you in'",
+    "distractor_techs": [
+     "无中生有",
+     "张冠李戴",
+     "正反混淆",
+     "偷换概念",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "间隔年价值讨论",
+    "domain": "教育心理",
+    "source_style": "观点专栏",
+    "opening": "问题警示",
+    "opening_excerpt": "Today, widespread social pressure to immediately go to college in conjunction with increasingly high expectations",
+    "citation": [
+     "Studies from the United States and Australia show that...",
+     "According to the National Center for Education Statistics, nearly 80 percent of college students...",
+     "At Boston College, for example, ..."
+    ],
+    "closing": "总结观点",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "词义猜测",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "One of the reasons for ... is that",
+     "Studies from the US and Australia imply that ... helps",
+     "The word 'acclimation' ... is closest in meaning to",
+     "A gap year may save money for students by helping them",
+     "The most suitable title for this text would be"
+    ],
+    "q_opening": [
+     "One",
+     "Studies",
+     "The",
+     "A",
+     "The"
+    ],
+    "correct_pattern": "同义替换和概括总结，如'relieve freshmen of pressures'对应'lessen the blow'",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "范围失当",
+     "过度推断",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "野火频率与公共支出",
+    "domain": "公共政策",
+    "source_style": "学术报道",
+    "opening": "观点引述",
+    "opening_excerpt": "Though often viewed as a problem for western states, the growing frequency of wildfires is a national concern",
+    "citation": [
+     "says Professor Max Moritz, a specialist in fire ecology and management",
+     "As Moritz puts it, how often are federal dollars building homes...",
+     "says Professor Balch at the University of Colorado",
+     "Balch says, 'We've disconnected ourselves from living with fire.'"
+    ],
+    "closing": "专家建议引用",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "人物观点",
+     "推理判断",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "More frequent wildfires have become a national concern because in 2015 they",
+     "Moritz calls for the use of 'a magnifying glass' to",
+     "While admitting that climate is a key element, Moritz notes that",
+     "The overly simplified view Moritz mentions is a result of failing to",
+     "Professor Balch points out that fire is something man should"
+    ],
+    "q_opening": [
+     "More",
+     "Moritz",
+     "While",
+     "The",
+     "Professor"
+    ],
+    "correct_pattern": "同义替换和部分推理，如'consumed a record-high percentage of budget'对应'spent more than half'",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "范围失当",
+     "因果倒置",
+     "过度推断"
+    ]
+   }
+  ]
+ },
+ "2018": {
+  "year": 2018,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "职业教育与技能培训",
+    "domain": "教育心理",
+    "source_style": "观点专栏",
+    "opening": {
+     "technique": "直接陈述/设问引入",
+     "quote": "It is curious that Stephen Koziatek feels almost as though he has to justify his efforts to give his students a better future."
+    },
+    "citation": [
+     {
+      "type": "人物观点",
+      "example": "\"...s for kids who can' t make it academically\" he says."
+     }
+    ],
+    "closing": "作者态度确认/总结呼吁",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "A broken bike chain is mentioned to show students' lack of...",
+     "There exists the prejudice that vocational education is for kids who...",
+     "we can infer from Paragraph 5 that high school graduates...",
+     "The headlong push into bachelors degrees for all...",
+     "The author's attitude toward Koziatek's school can be described as..."
+    ],
+    "q_opening": [
+     "A broken bike chain",
+     "There exists",
+     "we can infer",
+     "The headlong push",
+     "The author's attitude"
+    ],
+    "correct_pattern": "同义替换、具体案例泛化、态度词定位",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "过度推断",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "可再生能源发展态势",
+    "domain": "环境",
+    "source_style": "报纸评论",
+    "opening": {
+     "technique": "背景陈述/对比现象",
+     "quote": "While fossil fuels coal lia stleernte urgl/y sperent o the world's energy supply, it's clearer than ever that the future belongs to renewable sources such as wind and solar."
+    },
+    "citation": [
+     {
+      "type": "政府数据报告",
+      "example": "reported the US Energy Informatin Administration."
+     }
+    ],
+    "closing": "趋势预判/展望",
+    "qtypes": [
+     "词义猜测",
+     "细节定位",
+     "推理判断",
+     "是非判断",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "The word\"plummeting\" (Line 3, Para.2) is closest in meaning to...",
+     "According to Paragraph 3,the use of renewable energy in America...",
+     "lt can be learned that in lowa,...",
+     "Which ofthe following is true about clean energy according to Paragraphs 586...",
+     "lt can be inferred from the last paragraph that renewable energy..."
+    ],
+    "q_opening": [
+     "The word",
+     "According to",
+     "lt can be learned",
+     "Which",
+     "lt can be inferred"
+    ],
+    "correct_pattern": "同义替换、细节定位、反向表述",
+    "distractor_techs": [
+     "范围失当",
+     "无中生有",
+     "过度推断",
+     "张冠李戴"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "数字经济巨头与数据问题",
+    "domain": "经济商业",
+    "source_style": "杂志特稿",
+    "opening": {
+     "technique": "事件案例开场",
+     "quote": "The power and ambition of the giants of the digital economy is astonishing-Amazon has just announced the purchase of the upmarket grocery chain Whole Foods for s13.5bn, but two years ago Facebook paid even more than that to acquire the WhatsApp messaging service, which doesn't have any physical product at all."
+    },
+    "citation": [
+     {
+      "type": "公司承诺",
+      "example": "Facebook promised the uropean commission then that it would not link phone numbers to Facebook identities, but it broke the promise almost as soon as the deal went through."
+     }
+    ],
+    "closing": "作者态度确认/总结",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "例证功能"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, Facebook acquired WhatsApp for its...",
+     "Linking phone numbers to Facebook identities may...",
+     "According to the author, competition law...",
+     "Competition law as presently interpreted can hardly protect Facebook users because...",
+     "The ants analogy is used to illustrate..."
+    ],
+    "q_opening": [
+     "According to",
+     "Linking",
+     "According to",
+     "Competition law",
+     "The ants analogy"
+    ],
+    "correct_pattern": "同义替换、因果逻辑直接对应、类比功能总结",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "因果倒置",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "深度工作与高效方法",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": {
+     "technique": "问题警示/建议引入",
+     "quote": "To combat the trap of putting a premium on being busy, Cal Newport, author of Deep work: Rules for Focused Success in a Distracted world, recommends building a habit of \"deep work\" the ability to focus without distraction."
+    },
+    "citation": [
+     {
+      "type": "专家观点",
+      "example": "\"At any given point, I should have deep work scheduled for roughly the next month. Once on the calendar I protect this time like Iwould a doctor's appointment or important meeting\", he writes."
+     },
+     {
+      "type": "研究引用",
+      "example": "points to a study in the early 1980s that divided undergraduate into two groups:some were advised to set out monthly goals and study actvities, others were told to plan activities and goals in much more detail, day by day."
+     }
+    ],
+    "closing": "专家建议/总结",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "The key to mastering the art of deep work is to...",
+     "The study in the early 1980s cited by Harford shows that...",
+     "According to Newport, idleness is...",
+     "Pillay believes that our brains'shift between being focused and unfocused...",
+     "This text is mainly about..."
+    ],
+    "q_opening": [
+     "The key",
+     "The study",
+     "According to",
+     "Pillay believes",
+     "This text"
+    ],
+    "correct_pattern": "同义替换、研究结果概括、主旨总结",
+    "distractor_techs": [
+     "过度推断",
+     "偷换概念",
+     "以偏概全",
+     "无中生有"
+    ]
+   }
+  ]
+ },
+ "2019": {
+  "year": 2019,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "内疚感的积极心理作用",
+    "domain": "教育心理",
+    "source_style": "科学报道/学术报道",
+    "opening": "对比现象开场：Unlike so-called basic emotions such as sadness, fear, and anger, guilt emerges a little later",
+    "citation": [
+     "says Vaish, adding that...: 'There has been a kind of revival or a rethinking about what guilt is and what role guilt can serve,' Vaish says",
+     "Work by Tina Malti, a psychology professor at the University of Toronto: 'Work by Tina Malti, a psychology professor at the University of Toronto, suggests that...'",
+     "says Malti: \"That's good news,\" Malti says"
+    ],
+    "closing": "专家建议/观点总结（Malti的引述总结研究意义）",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "人物观点",
+     "细节定位",
+     "词义猜测"
+    ],
+    "stem_forms": [
+     "Researchers think that ... because it may help ...",
+     "According to Paragraph 2, many people still ... to be ...",
+     "Vaish holds that ... comes from an awareness that ...",
+     "Malti and others have shown that ...",
+     "The word \"...\" (line... para...) is closest in meaning to ..."
+    ],
+    "q_opening": [
+     "Researchers",
+     "According to Paragraph 2",
+     "Vaish",
+     "Malti",
+     "The word"
+    ],
+    "correct_pattern": "同义替换/上位概括（如将内疚促进道德发展替换为道德发展，将同情或内疚换为两条路径）",
+    "distractor_techs": [
+     "无中生有",
+     "偷换概念",
+     "过度推断",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "加州森林碳计划",
+    "domain": "环境",
+    "source_style": "报纸评论/观点专栏",
+    "opening": "背景陈述开场：Forests give us shade, quiet and one of the harder challenges in the fight against climate change.",
+    "citation": [
+     "according to... (提及加州计划数据): 'Already, since 2010, drought and beetles have killed more than 100 million trees in California'",
+     "引用计划内容（非直接引语）: 'The state's proposed Forest Carbon Plan aims to double efforts...'"
+    ],
+    "closing": "趋势预判/作者态度确认（加州计划应作为模范，作者持支持态度）",
+    "qtypes": [
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "态度"
+    ],
+    "stem_forms": [
+     "\"...\" implies ...",
+     "To maintain ..., we may need to ...",
+     "... endeavors to ...",
+     "What is essential to ... according to ...?",
+     "The author's attitude toward ... can be best described as ..."
+    ],
+    "q_opening": [
+     "\"One of the harder challenges\"",
+     "To maintain",
+     "California's Forest Carbon Plan",
+     "What",
+     "The author's attitude"
+    ],
+    "correct_pattern": "同义替换/具体措施泛化（如降低吸碳能力替换疏林；优先处理危险区域替换 prioritize areas）",
+    "distractor_techs": [
+     "过度推断",
+     "偷换概念",
+     "无中生有",
+     "范围失当"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "美国农业劳动力短缺",
+    "domain": "公共政策",
+    "source_style": "报纸评论/观点专栏",
+    "opening": "事件案例开场/问题警示：American farmers have been complaining of labor shortages for several years now.",
+    "citation": [
+     "In a study published in 2013, economist Michael Clemens analyzed...: 'In a study published in 2013, economist Michael Clemens analyzed 15 years of data...'",
+     "One survey found that...: 'One survey found that bureaucratic delays led H-2A workers to arrive...'",
+     "In a 2012 survey by the California Farm Bureau: 'In a 2012 survey by the California Farm Bureau, 71 percent of tree-fruit growers...'",
+     "According to a report by the Partnership for a New American Economy: 'According to a report by the Partnership for a New American Economy, Americans are consuming more fresh produce...'"
+    ],
+    "closing": "呼吁行动/政策建议（美国需要更简化签证，否则整体受损）",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "What problem should be addressed according to the first two paragraphs?",
+     "One trouble with ... is ...",
+     "What is the much-argued solution to ...?",
+     "Agriculture employers complain about ... for its ...?",
+     "Which of the following could be the best title for this text?"
+    ],
+    "q_opening": [
+     "What",
+     "One trouble",
+     "What",
+     "Agriculture",
+     "Which"
+    ],
+    "correct_pattern": "同义替换/概括总结（如移民规则缺陷替换签证改革；标题概括全文核心）",
+    "distractor_techs": [
+     "偷换概念",
+     "以偏概全",
+     "无中生有",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "塑料危机的结构性解决",
+    "domain": "社会文化",
+    "source_style": "观点专栏/杂志特稿",
+    "opening": "事件案例开场/对比现象：Arnold Schwarzenegger, Dia Mirza and Adrian Grenier have a message for you: It's easy to beat plastic.",
+    "citation": [
+     "In her latest book, ... professor ... argue that...: 'In her latest book, Why Could People Do Bad Environmental Things, Wellesley College professor Elizabeth R. De Sombre argue that...'",
+     "De Sombre says...: 'De Sombre isn't saying people should stop caring about the environment. It's just that individual actions are too slow, she says...'"
+    ],
+    "closing": "呼吁行动/作者态度确认（需要系统政策，不能仅靠个体行动）",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "推理判断",
+     "人物观点",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Some celebrities star in a new video to ...",
+     "The author is concerned that \"moral licensing\" may ...",
+     "By pointing out our identity as \"citizens,\" the author indicates that ...",
+     "De Sombre argues that the best way for a collective change should be ...",
+     "The author concludes that individual efforts ..."
+    ],
+    "q_opening": [
+     "Some celebrities",
+     "The author",
+     "By pointing out",
+     "De Sombre",
+     "The author"
+    ],
+    "correct_pattern": "同义替换/态度概括（如强调个体行动不足）",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "因果倒置"
+    ]
+   }
+  ]
+ },
+ "2020": {
+  "year": 2020,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "大鼠对社交信号的识别",
+    "domain": "科技",
+    "source_style": "学术报道",
+    "opening": "背景陈述，原文首句：Rats and other animals need to be highly at tuned to social signals from other so that can identify friends",
+    "citation": [
+     "says Quinn, 原文：says Quin",
+     "says Janet Wiles at..., 原文：says Janet Wiles at the University of Queensland in Australia"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "人物观点",
+     "人物观点",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Quinn and her colleagues conducted a test to see if rats can",
+     "What did the asocial robot do during the experiment?",
+     "According to Quin, the rats released the social robot because they",
+     "James Wiles notes that rats",
+     "It can be learned from the text that rats"
+    ],
+    "q_opening": [
+     "Quinn",
+     "What",
+     "According",
+     "James",
+     "It"
+    ],
+    "correct_pattern": "同义替换/具体行为细节",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "张冠李戴",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "CEO薪酬增长原因",
+    "domain": "经济商业",
+    "source_style": "观点专栏",
+    "opening": "数据开场，原文首句：It is true that CEO pay has gone up-top ones may make 300 times the pay of typical workers on average",
+    "citation": [
+     "by varying estimates, 原文：by varying estimates",
+     "There's the fact that..., 原文：Then there's the fact that large American companies are much more globalized"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "which of the following has contributed to CEO pay rise?",
+     "Compared with their predecessors, today's CEOs are required to_",
+     "CEO pay has been rising since the 1970s despite__.",
+     "High CEO pay can be justified by the fact that it helps",
+     "The most suitable title for this text would be"
+    ],
+    "q_opening": [
+     "which",
+     "Compared",
+     "CEO",
+     "High",
+     "The"
+    ],
+    "correct_pattern": "同义替换/概括总结",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "过度推断",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "城市清洁空气政策",
+    "domain": "公共政策",
+    "source_style": "报纸评论",
+    "opening": "事件案例开场，原文首句：Madrid was hailed as a public health guiding light last November when it rolled out ambitious restrictions",
+    "citation": [
+     "says... (无直接引用，但提及政治人物), 原文：Mayor José Luis Martínez-Almeida made opposition to the zone a centrepiece"
+    ],
+    "closing": "呼吁行动",
+    "qtypes": [
+     "是非判断",
+     "细节定位",
+     "推理判断",
+     "推理判断",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Which of the following is true about Madrid's clean air zone?",
+     "Which is considered a weakness of the city-level measures to tackle dirty air?",
+     "The author believes that the extension of London's Ulez will.",
+     "Who does the author think should have addressed the problem?",
+     "It can be infered from the last paragraph that auto companies."
+    ],
+    "q_opening": [
+     "Which",
+     "Which",
+     "The",
+     "Who",
+     "It"
+    ],
+    "correct_pattern": "同义替换/反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "张冠李戴",
+     "过度推断",
+     "以偏概全",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "Z世代就业观",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述，原文首句：Now that members of Generation Z are graduating college this spring",
+    "citation": [
+     "according to a survey, 原文：according to a survey conducted by the National Association of Colleges and Employers",
+     "according to..., 原文：According to the career counselors and experts",
+     "found that, 原文：One survey from Accenture found that"
+    ],
+    "closing": "专家建议",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "词义猜测",
+     "推理判断",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "Generation Zs graduating college this sping",
+     "Generation Zs are keenly aware",
+     "The word \"assuage \"(line 9, para 2)is closet in meaning to",
+     "It can be learned from Paragraph 3 that Generation Zs_",
+     "Michelsen thinks that compared with millenials, Generation ZS are"
+    ],
+    "q_opening": [
+     "Generation",
+     "Generation",
+     "The",
+     "It",
+     "Michelsen"
+    ],
+    "correct_pattern": "同义替换/概括总结",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "范围失当",
+     "以偏概全"
+    ]
+   }
+  ]
+ },
+ "2021": {
+  "year": 2021,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "技能再培训与就业未来",
+    "domain": "经济商业",
+    "source_style": "报纸评论",
+    "opening": "概念定义开场",
+    "opening_excerpt": "\"Reskiling\" is something that sounds like a buzzword but is actually a requirement if we plan to have a future",
+    "citation": [
+     "Research by the WEF detailed in the Harvard Business Review, finds that on average 42 per cent of the core skill'l within job roles will change by 2022",
+     "AT&T is often given as the gold standard of a company who decided to do a massive reskiling program"
+    ],
+    "closing": "事例佐证",
+    "qtypes": [
+     "细节定位",
+     "例证功能",
+     "细节定位",
+     "细节定位",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "Research by the World Economic Forum suggests",
+     "AT&T is cited to show",
+     "Efforts to resolve the skills mismatch in Canada",
+     "We can learn from Paragraph 3 that there was",
+     "Scandinavian Airlines decided to"
+    ],
+    "q_opening": [
+     "Research",
+     "AT&T",
+     "Efforts",
+     "We",
+     "Scandinavian"
+    ],
+    "correct_pattern": "同义替换/原文改写",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "张冠李戴"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "英国粮食自给可行性",
+    "domain": "公共政策",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述开场",
+    "opening_excerpt": "With the global population predicted to hit close to 10 billion by 2050, and forecasts that agricultural production in some regions will need",
+    "citation": [
+     "According to a report on UK food production from the University of Leeds, UK, 85 per cent of the country's total land area is associated with meat and dairy production"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "态度"
+    ],
+    "stem_forms": [
+     "Some people argue that food self-sufficiency in the UK would",
+     "The report by the University of Leeds shows that in the UK",
+     "Crop-growing in the UK is restricted due to",
+     "It can be learned from the last paragraph that British people",
+     "The author's attitude to food self-sufficiency in the UK is"
+    ],
+    "q_opening": [
+     "Some",
+     "The",
+     "Crop-growing",
+     "It",
+     "The"
+    ],
+    "correct_pattern": "同义替换/概括归纳",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "以偏概全",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "科技巨头并购初创企业",
+    "domain": "经济商业",
+    "source_style": "报纸评论",
+    "opening": "事件案例开场",
+    "opening_excerpt": "When Microsoft bought task management app Wunderlist and mobile calendar Sunrise in 2015. It picked up two newcomers that were attracting considerable buzz",
+    "citation": [
+     "complained Paul Arnold, a partner at San Francisco-based Switch Ventures",
+     "The US Federal Trade Commission says it wants to find the answer to that question"
+    ],
+    "closing": "专家观点",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "What is true about Wunderlist and Sunrise after their acquisitions?",
+     "Microsoft's critics believe that the big tech companies tend to",
+     "Paul Arnold is concerned that small acquisitions might",
+     "The US Federal Trade Commission intends to",
+     "For the five biggest tech companies, their small acquisitions have"
+    ],
+    "q_opening": [
+     "What",
+     "Microsoft's",
+     "Paul",
+     "The",
+     "For"
+    ],
+    "correct_pattern": "同义替换/原文改写",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "张冠李戴",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "直觉与深思决策",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": "背景陈述开场",
+    "opening_excerpt": "We're fairly good at judging people based on first impressions, thin slices of experience ranging from a glimpse of a photo to five-minute",
+    "citation": [
+     "In one study of the ability she dubbed \"thin slicing,\" the late psychologist Nalini Ambady asked participants to watch silent 10-second video clips",
+     "says Judith Hall, a psychologist at Northeastern University"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "例证功能",
+     "细节定位",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Nalini Ambady's study deals with",
+     "In Ambady's study, rating accuracy dropped when participants",
+     "Judith Hall mentions driving to show that",
+     "When you are making complex decisions, it is advisable to",
+     "What can we learn from the last paragraph?"
+    ],
+    "q_opening": [
+     "Nalini",
+     "In",
+     "Judith",
+     "When",
+     "What"
+    ],
+    "correct_pattern": "同义替换/概括归纳",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "范围失当"
+    ]
+   }
+  ]
+ },
+ "2022": {
+  "year": 2022,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "气候友好型鸡蛋产业",
+    "domain": "经济商业",
+    "source_style": "报纸评论",
+    "opening": "事件案例开场；On a recent sunny day 13,000 chickens roam over Larry Brown's 40 windswept acres",
+    "citation": [
+     "says Brown, a farmer at Shiner, Texas",
+     "says Julie Stanton, associate professor of agricultural economics at Pennsylvania State University Brandywine",
+     "says John Brunnquell, altering the food chain"
+    ],
+    "closing": "专家观点收尾",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "例证功能",
+     "推理判断",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "The climate-friendly eggs are produced __________.",
+     "Larry Brown is excited about his progress in __________.",
+     "The example of organic eggs is used in the fourth paragraph is to suggest ________.",
+     "It can be learned from the last paragraph that young people __________.",
+     "John Brunnquell would disagree with Julie Stanton over regenerative products in"
+    ],
+    "q_opening": [
+     "The",
+     "Larry",
+     "The",
+     "It",
+     "John"
+    ],
+    "correct_pattern": "同义替换、具体案例泛化、反向表述",
+    "distractor_techs": [
+     "偷换概念",
+     "范围失当",
+     "过度推断",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "退休后再就业趋势",
+    "domain": "社会文化",
+    "source_style": "新闻调查报道",
+    "opening": "背景陈述；More Americans are opting to work well into retirement, a growing trend",
+    "citation": [
+     "according to a survey conducted by Harris Poll for TD Ameritrade",
+     "said Christine Russell, senior manager of retirement at TD Ameritrade",
+     "said Brent Weiss, a cofounder at Baltimore-based financial-planning firm Facet Wealth"
+    ],
+    "closing": "专家建议收尾",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "态度"
+    ],
+    "stem_forms": [
+     "The survey conducted by Harris Poll indicates that __________.",
+     "It can be inferred from Paragraph 3 that Americans tend to think that __________.",
+     "Retirement patterns are changing partly due to __________.",
+     "Many retires are increasing in savings by __________.",
+     "With regard to retirement, Brent Weiss thinks that many people are __________."
+    ],
+    "q_opening": [
+     "The",
+     "It",
+     "Retirement",
+     "Many",
+     "With"
+    ],
+    "correct_pattern": "同义替换、反面推理、具体信息转述",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "正反混淆"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "欺骗性设计模式",
+    "domain": "公共政策",
+    "source_style": "观点评论",
+    "opening": "问题警示；We have all encountered them, in both our personal and professional lives.",
+    "citation": [
+     "First coined in 2010 by user experience expert Harry Brignull",
+     "in a 2019 study of 53,000 product pages and 11,000 websites, researchers found that",
+     "the California Attorney General announced the approval of additional regulations"
+    ],
+    "closing": "呼吁行动",
+    "qtypes": [
+     "推理判断",
+     "例证功能",
+     "细节定位",
+     "细节定位",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "It can be learned from the first two paragraphs that dark patterns __________.",
+     "The 2019 study on dark patterns is mentioned to show __________.",
+     "To handle digital deception, businesses should __________.",
+     "The additional regulations under the CCPA are intended to __________.",
+     "According to the last paragraph, a key to coping with dark patterns is __________."
+    ],
+    "q_opening": [
+     "It",
+     "The",
+     "To",
+     "The",
+     "According"
+    ],
+    "correct_pattern": "同义改写、具体措施归纳、上位概括",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "部分真实",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "伦理课对行为的影响",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": "背景陈述；Although ethics classes are common around the world, scientists are unsure if their lessons can actually change behavior",
+    "citation": [
+     "according to study co-author Eric Schwitzgebel, a philosopher at the University of California, Riverside",
+     "Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says",
+     "Schwitzgebel suspects that",
+     "co-authors say"
+    ],
+    "closing": "研究展望",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "态度",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Scientists generally believe that the effects of ethics classes are __________.",
+     "Which of the following is a reason for the researchers to study meat-eating?",
+     "Eric Schwitzgebel's previous findings suggest that ethics professors __________.",
+     "Nina Strohminger thinks that effect of the intervention is __________.",
+     "Eric Schwitzgebel suspects that the students' change in behavior __________."
+    ],
+    "q_opening": [
+     "Scientists",
+     "Which",
+     "Eric",
+     "Nina",
+     "Eric"
+    ],
+    "correct_pattern": "概括事实、同义替换、绝对含义反转",
+    "distractor_techs": [
+     "无中生有",
+     "过度推断",
+     "偷换概念",
+     "范围失当"
+    ]
+   }
+  ]
+ },
+ "2023": {
+  "year": 2023,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "塑料草坪争议与环保",
+    "domain": "环境",
+    "source_style": "报纸评论",
+    "opening": "对比现象开篇：'In the quest for the perfect lawn, homeowners across the country are taking a shortcut...'",
+    "citation": [
+     "says Ed Home, of the RHS",
+     "a Twitter account, which claims to 'cut through the greenwash'",
+     "the government responded that it has 'no plans to ban...'"
+    ],
+    "closing": "引用政府回应，以政策立场收尾",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "The RHS thinks that plastic grass...",
+     "The petitions mentioned in Paragraph 3 reveal the campaigners'...",
+     "In Paragraph 4, supporters of fake grass point out...",
+     "What would the government do with regard to artificial grass?",
+     "It can be learned from the text that fake grass..."
+    ],
+    "q_opening": [
+     "The RHS",
+     "The petitions",
+     "In Paragraph",
+     "What",
+     "It can"
+    ],
+    "correct_pattern": "同义替换和概括性表述，正确选项多为对原文信息的同义改写或综合概括",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "部分真实",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "国家公园资金危机",
+    "domain": "公共政策",
+    "source_style": "观点专栏",
+    "opening": "设问开篇：'It's easy to dismiss as absurd the federal government's ideas...'",
+    "citation": [
+     "according to a comprehensive survey",
+     "The peer-reviewed economic survey of 700 U.S. taxpayers",
+     "Some 81% of respondents said..."
+    ],
+    "closing": "以数据对比和现状描述收尾，暗示资金不足",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "What problem are U.S. national parks faced with?",
+     "Increased privatization of the campgrounds may...",
+     "According to Paragraph 5, most respondents in the survey would...",
+     "The national parks are valuable in that they...",
+     "It can be concluded from the text that the national park system..."
+    ],
+    "q_opening": [
+     "What",
+     "Increased",
+     "According",
+     "The",
+     "It can"
+    ],
+    "correct_pattern": "正确选项多为原文具体信息的同义改写或对整体观点的总结",
+    "distractor_techs": [
+     "偷换概念",
+     "因果倒置",
+     "范围失当",
+     "无中生有"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "互联网与记忆变化",
+    "domain": "教育心理",
+    "source_style": "观点专栏",
+    "opening": "背景陈述开篇：'The Internet may be changing merely what we remember...'",
+    "citation": [
+     "suggests Columbia University psychology professor Betsy Sparrow",
+     "In 2011, Sparrow led a study...",
+     "observes psychology professor Benjamin Storm",
+     "wrote psychologists Christopher Chabris and Daniel J. Simons"
+    ],
+    "closing": "专家观点收尾，提供开放性问题",
+    "qtypes": [
+     "推理判断",
+     "词义猜测",
+     "人物观点",
+     "推理判断",
+     "是非判断"
+    ],
+    "stem_forms": [
+     "Sparrow's study shows that with the Internet, the human brain will...",
+     "The process of 'cognitive offloading'...",
+     "Which of the following would Sparrow support about the Internet?",
+     "It is indicated in Paragraph 3 that how the Internet affects our brains...",
+     "Neither Sparrow nor Storm would agree that..."
+    ],
+    "q_opening": [
+     "Sparrow's",
+     "The process",
+     "Which",
+     "It is",
+     "Neither"
+    ],
+    "correct_pattern": "正确选项多为对原文观点的概括或同义替换，常体现为推理结论",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "张冠李戴",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "青少年矛盾行为研究",
+    "domain": "教育心理",
+    "source_style": "学术报道",
+    "opening": "事件案例开篇：'Teenagers are paradoxical. That's a mild and detached way...'",
+    "citation": [
+     "A new study published in the journal Child Development, by Eveline Crone...",
+     "The researchers studied...",
+     "Other studies have shown that..."
+    ],
+    "closing": "解释性总结收尾，用幽默比喻结束",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "推理判断",
+     "主旨标题"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, children growing into adolescence tend to...",
+     "It can be learned from Paragraph 2 that Crone's study...",
+     "What does Crone's study find about prosocial behavior?",
+     "It can be learned from the last two paragraphs that teenagers...",
+     "What is the text mainly about?"
+    ],
+    "q_opening": [
+     "According",
+     "It can",
+     "What",
+     "It can",
+     "What"
+    ],
+    "correct_pattern": "正确选项多为对原文研究发现的同义改写或对主旨的概括",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "以偏概全",
+     "过度推断"
+    ]
+   }
+  ]
+ },
+ "2024": {
+  "year": 2024,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "数字经济与不平等",
+    "domain": "经济商业",
+    "source_style": "观点专栏",
+    "opening": "背景陈述：'In her new book Cogs and Monsters: What Economics Is, and What It Should Be, Diane Coyle, an economist at Cambridge University, argues that the digital economy requires new ways of thinking about progress'",
+    "citation": [
+     "says Coyle: 'says Coyle'",
+     "according to the Brookings Institution: 'According to the Brookings Institution, a short list of eight American cities'",
+     "estimate: 'Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds'"
+    ],
+    "closing": "呼吁行动",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "例证功能",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "Coyle argues in her new book that economic growth should__________.",
+     "According to Paragraph 2, digital technologies should be used to__________.",
+     "What does Coyle fear about transformative technologies?",
+     "Several American cities are mentioned to show__________.",
+     "With regard to Coyle's concern, the author suggests__________."
+    ],
+    "q_opening": [
+     "Coyle",
+     "According",
+     "What",
+     "Several",
+     "With"
+    ],
+    "correct_pattern": "同义替换、具体案例泛化、观点转述",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "以偏概全",
+     "过度推断",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "英国木材供应与建筑危机",
+    "domain": "公共政策",
+    "source_style": "新闻报道",
+    "opening": "问题警示：'The UK is facing a future construction crisis because of a failure to plant trees to produce wood, Confor has warned.'",
+    "citation": [
+     "said Stuart Goodall: 'said Stuart Goodall, chief executive of Confor'",
+     "Confor says: 'Confor says.'",
+     "Goodall adds: 'Goodall add:'"
+    ],
+    "closing": "呼吁行动",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "是非判断",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "It can be learned from paragraph 1 that UK needs to__________.",
+     "According to Confor, the UK government's fresh incentives__________.",
+     "The UK's exposure to fluctuating wood prices is a result of__________.",
+     "Which of the following causes the shortage of wood supply in the UK?",
+     "What does Goodall think the UK government should do?"
+    ],
+    "q_opening": [
+     "It",
+     "According",
+     "The",
+     "Which",
+     "What"
+    ],
+    "correct_pattern": "同义替换、细节对应、因果关系复现",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "张冠李戴",
+     "无中生有",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "老年司机道路安全",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "问题警示：'One big challenge in keeping unsafe aging drivers off the road is convincing them that it is time to turn over the key.'",
+    "citation": [
+     "wrote: 'Menke wrote.'",
+     "advises: 'The American Medical Association advises physicians'",
+     "said: 'said gerontologist Elizabeth Dugan'",
+     "according to one study: 'according to one study'"
+    ],
+    "closing": "专家建议",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "推理判断",
+     "细节定位",
+     "人物观点"
+    ],
+    "stem_forms": [
+     "According to paragraph 1, keeping unsafe aging drivers off the road__________.",
+     "The American Medical Association's advice__________.",
+     "According to Dugan, efforts to keep older drivers safe__________.",
+     "Some older drivers have trouble driving because they tend to__________.",
+     "Dugan thinks that the solution to the problems of crashes may lie__________."
+    ],
+    "q_opening": [
+     "According",
+     "The",
+     "According",
+     "Some",
+     "Dugan"
+    ],
+    "correct_pattern": "同义替换、细节对应、人物观点归纳",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "张冠李戴",
+     "以偏概全"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "健康应用与隐私保护",
+    "domain": "科技",
+    "source_style": "学术报道",
+    "opening": "现象开场：'If you look at the apps on your phone, chances are you have at least one related to your health - and probably several.'",
+    "citation": [
+     "found that: 'Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available'",
+     "alleged: 'The FTC alleged in a complaint'",
+     "commentators suggest: 'commentators suggest that comprehensive federal privacy legislation seems unlikely'"
+    ],
+    "closing": "趋势预判",
+    "qtypes": [
+     "例证功能",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "The research findings are cited in paragraph 1 to show__________.",
+     "What does the author imply about existing health privacy law?",
+     "Before sharing its users' health information, Flo Health is required to__________.",
+     "What challenge is the FTC currently faced with?",
+     "It can be learned from the last paragraph that health data protection__________."
+    ],
+    "q_opening": [
+     "The",
+     "What",
+     "Before",
+     "What",
+     "It"
+    ],
+    "correct_pattern": "同义替换、细节对应、弱化推理",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "绝对化",
+     "以偏概全"
+    ]
+   }
+  ]
+ },
+ "2025": {
+  "year": 2025,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "小费文化与技术影响",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "背景陈述—'U.S. customers historically tipped people they assumed were earning most of their income via tips'",
+    "citation": [
+     "research emphasizes—'as our research emphasizes'"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, ...",
+     "Compared with ..., ...",
+     "... as a result of",
+     "... was intended to",
+     "It can be learned from the last paragraph that ..."
+    ],
+    "q_opening": [
+     "According",
+     "Compared",
+     "Tip",
+     "The",
+     "It"
+    ],
+    "correct_pattern": "同义替换/细节复现/因果关联",
+    "distractor_techs": [
+     "无中生有",
+     "偷换概念",
+     "因果倒置",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "英国医疗体系危机",
+    "domain": "公共政策",
+    "source_style": "观点专栏",
+    "opening": "背景陈述—'When it was established, the National Health Service (NHS) was visionary'",
+    "citation": [
+     "it is estimated that—'It is estimated, for example, that healthcare accounts for only about 20% of health outcomes'",
+     "supported by—'supported by ten former health ministers'"
+    ],
+    "closing": "开放式问题",
+    "qtypes": [
+     "推理判断",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to the first two paragraphs, ...",
+     "One answer to ... is to",
+     "... is aimed to",
+     "To maximise ..., the author suggests",
+     "It can be inferred that ..."
+    ],
+    "q_opening": [
+     "According",
+     "One",
+     "Reimagining",
+     "To",
+     "It"
+    ],
+    "correct_pattern": "同义改写/逻辑推断/词义提炼",
+    "distractor_techs": [
+     "范围失当",
+     "偷换概念",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "印度热浪应对计划",
+    "domain": "环境",
+    "source_style": "学术报道",
+    "opening": "事件案例开场—'Heat action plans, or HAPs, have been proliferating in India in the past few years'",
+    "citation": [
+     "according to a report—'according to a report from the Center for Policy Research'",
+     "researchers say—'researchers say'",
+     "says climate researcher—'says climate researcher Chandni Singh'"
+    ],
+    "closing": "专家建议",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "例证功能",
+     "人物观点",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, ...",
+     "One problem with ... is that they",
+     "... shows that ...",
+     "... holds that ...",
+     "According to the last paragraph, ..."
+    ],
+    "q_opening": [
+     "According",
+     "One",
+     "Mumbai's",
+     "Kotharkar",
+     "According"
+    ],
+    "correct_pattern": "具体案例泛化/同义替换",
+    "distractor_techs": [
+     "以偏概全",
+     "无中生有",
+     "偷换概念"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "城市欲望路径现象",
+    "domain": "社会文化",
+    "source_style": "杂志特稿",
+    "opening": "背景陈述—'Navigating beyond the organised pavements and parks of our urban spaces, desire paths are the...'",
+    "citation": [
+     "a Reddit webpage—'A Reddit webpage devoted to the phenomenon, boasting nearly 50,000 members'"
+    ],
+    "closing": "作者态度确认",
+    "qtypes": [
+     "细节定位",
+     "推理判断",
+     "例证功能",
+     "例证功能",
+     "推理判断"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, ...",
+     "It can be inferred that ...",
+     "The images on ... reflect",
+     "The example of ... illustrates",
+     "It can be learned from the last paragraph that ..."
+    ],
+    "q_opening": [
+     "According",
+     "It",
+     "The",
+     "The",
+     "It"
+    ],
+    "correct_pattern": "同义替换/概括总结",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "张冠李戴"
+    ]
+   }
+  ]
+ },
+ "2026": {
+  "year": 2026,
+  "texts": [
+   {
+    "text_id": 1,
+    "topic": "公共图书馆的现状与未来",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "设问开场：'Ask people about public libraries and a certain image springs to mind: dusty, old-fashioned...'",
+    "citation": [
+     "an annual survey by the Chartered Institute of Public Finance and Accountancy",
+     "official statistics held by the Arts Council"
+    ],
+    "closing": "呼吁行动：'If we don't use them, we will end up losing them.'",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "细节定位",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "What was the author commissioned to do about...",
+     "According to Para. 3&4, the author finds that...",
+     "It is implied in Para. 5 that...",
+     "The statistics mentioned in P6 show...",
+     "Which of the following is suggested for... in the last paragraph?"
+    ],
+    "q_opening": [
+     "What",
+     "According",
+     "It",
+     "The",
+     "Which"
+    ],
+    "correct_pattern": "同义替换和具体现象概括为上位概念",
+    "distractor_techs": [
+     "偷换概念",
+     "无中生有",
+     "范围失当",
+     "过度推断"
+    ]
+   },
+   {
+    "text_id": 2,
+    "topic": "AI使用与数据隐私风险",
+    "domain": "科技",
+    "source_style": "杂志特稿",
+    "opening": "数据开场：'According to our research, around one in five workers in the UK talk to AI like a friend...'",
+    "citation": [
+     "According to our research",
+     "Consider Microsoft Copilot, for example",
+     "According to our research, 25% have decided..."
+    ],
+    "closing": "呼吁行动：'we can create a future where AI can help us without spilling the beans.'",
+    "qtypes": [
+     "细节定位",
+     "例证功能",
+     "细节定位",
+     "细节定位",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "According to Paragraph 1, workers' engagement with AI can...",
+     "Microsoft Copilot is cited to show that...",
+     "Some employees choose to break the rules on AI due to...",
+     "To positively shift the AI landscape, businesses should...",
+     "According to the last paragraph, we may easily fall victim to AI as we..."
+    ],
+    "q_opening": [
+     "According",
+     "Microsoft",
+     "Some",
+     "To",
+     "According"
+    ],
+    "correct_pattern": "原文信息同义改写，抽象概括",
+    "distractor_techs": [
+     "偷换概念",
+     "过度推断",
+     "无中生有",
+     "部分真实"
+    ]
+   },
+   {
+    "text_id": 3,
+    "topic": "意大利高铁网络挑战",
+    "domain": "公共政策",
+    "source_style": "报纸报道",
+    "opening": "背景陈述：'Since the 2008 launch of the high-speed rail network between Rome and Milan, trains have become the preferred means...'",
+    "citation": [
+     "said Ferrovie",
+     "Transport economist Andrea Giuricin said",
+     "according to Giuricin"
+    ],
+    "closing": "专家建议和趋势预判：'Improvements will also come from...'",
+    "qtypes": [
+     "细节定位",
+     "例证功能",
+     "细节定位",
+     "词义猜测",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "According to the first two paragraphs, the high-speed rail network in Italy...",
+     "Ferrovie is quoted in Paragraph 3 to show...",
+     "Which of the following is one cause of the disruptions...?",
+     "It can be learned that the mixed system...",
+     "Improvements to the Italian train network will include..."
+    ],
+    "q_opening": [
+     "According",
+     "Ferrovie",
+     "Which",
+     "It",
+     "Improvements"
+    ],
+    "correct_pattern": "同义替换、具体说明转化为概括表述",
+    "distractor_techs": [
+     "偷换概念",
+     "张冠李戴",
+     "以偏概全",
+     "绝对化"
+    ]
+   },
+   {
+    "text_id": 4,
+    "topic": "芝加哥街头节日困境",
+    "domain": "社会文化",
+    "source_style": "观点专栏",
+    "opening": "事件案例开场：'In 2023, Chicago lost one of its most beloved street festivals.'",
+    "citation": [
+     "Williams pointed to rising production costs",
+     "highlighting a reality that all street festival organizers face"
+    ],
+    "closing": "呼吁行动：'A thriving summer festival season doesn't happen by accident; it happens when we all chip in.'",
+    "qtypes": [
+     "细节定位",
+     "细节定位",
+     "细节定位",
+     "推理判断",
+     "细节定位"
+    ],
+    "stem_forms": [
+     "It can be learned from Paragraph 1 that...",
+     "One reality street festival organizers face is that...",
+     "According to Paragraphs 3 and 4, Chicago's street festivals...",
+     "It is implied that the organizers of Wicker Park Fest have to...",
+     "The author holds that the future of street festivals depends on..."
+    ],
+    "q_opening": [
+     "It",
+     "One",
+     "According",
+     "It",
+     "The"
+    ],
+    "correct_pattern": "原文同义替换，具体细节概括为抽象主题",
+    "distractor_techs": [
+     "无中生有",
+     "偷换概念",
+     "过度推断",
+     "以偏概全"
+    ]
+   }
+  ]
+ }
+}
