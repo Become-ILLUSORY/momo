@@ -214,20 +214,32 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384,
     """
     url = f"{OPENAI_BASE_URL}/chat/completions"
     headers = {"Authorization": f"Bearer {OPENAI_API_KEY}", "Content-Type": "application/json"}
-    payload = {
-        "model": OPENAI_MODEL,
-        "messages": [
-            {"role": "system", "content": "你是严谨的考研英语二命题专家。必须严格按要求输出纯JSON格式，不要输出任何Markdown标记或多余说明。"},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "response_format": {"type": "json_object"},
-    }
+    # 推理型模型（如 deepseek 系列）默认开思考会吃满 max_tokens 导致正文截断，
+    # 默认关闭思考（OpenCode 中转实测支持；其他中转未知字段通常被忽略）
+    disable_thinking = os.getenv("LLM_DISABLE_THINKING", "1") == "1"
+    feedback = []  # 上次输出不合格的原因，重试时反馈给模型
 
     last_err = "未知错误"
     for attempt in range(1, LLM_MAX_RETRIES + 1):
         wait = min(60, 3 * 2 ** attempt)  # 6s → 12s → 24s → 48s → 60s
+        messages = [
+            {"role": "system", "content": "你是严谨的考研英语二命题专家。必须严格按要求输出纯JSON格式，不要输出任何Markdown标记或多余说明。"},
+            {"role": "user", "content": prompt},
+        ]
+        # 重试时把校验失败原因反馈给模型，让它针对修正（盲重试对超长/结构错误无效）
+        for fb in feedback:
+            messages.append({"role": "user",
+                             "content": f"【上次输出不合格】{fb}。请针对该问题修正后，重新输出完整的JSON，不要省略任何字段。"})
+        payload = {
+            "model": OPENAI_MODEL,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "response_format": {"type": "json_object"},
+        }
+        if disable_thinking:
+            payload["thinking"] = {"type": "disabled"}
+
         try:
             resp = requests.post(url, headers=headers, json=payload, timeout=LLM_TIMEOUT)
             if resp.status_code == 429 or resp.status_code >= 500:
@@ -250,6 +262,7 @@ def call_llm_json(prompt: str, temperature: float, max_tokens: int = 16384,
 
             result = _extract_json(content)
             if validator and (problem := validator(result)):
+                feedback.append(problem)
                 raise _Retryable(f"输出结构校验失败: {problem}")
             return result
 
