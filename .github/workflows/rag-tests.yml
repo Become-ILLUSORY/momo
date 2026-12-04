@@ -1,0 +1,35 @@
+name: RAG 检索测试
+
+on:
+  push:
+    paths:
+      - "rag/**"
+      - "tests/**"
+      - "data/english2_parta.json"
+      - "data/english2_analysis.json"
+      - "main.py"
+      - "eval_rag.py"
+      - ".github/workflows/rag-tests.yml"
+  pull_request:
+    paths:
+      - "rag/**"
+      - "tests/**"
+      - "main.py"
+
+jobs:
+  rag-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 离线检索评测
+        run: python -m rag.eval --top-k 5

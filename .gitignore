@@ -5,3 +5,6 @@ test_output/
 venv/
 .env
 *.pdf
+data/.embedding_cache.json
+.pytest_cache/
+.mypy_cache/
