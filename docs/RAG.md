@@ -123,6 +123,15 @@ python -m rag.cli "housing policy and rent" --top-k 3 --excerpt
 
 ## 8. 简历 bullet（可直接用）
 
-> 为 LLM 阅读生成器加入检索增强（RAG）：基于 2010–2026 年 68 篇英二真题构建 BM25 检索，生成前召回 Top-3 同题材范文作为风格参考；设计 10-gram 复制检测与重试反馈，避免模型洗稿；离线评测同题材 Precision@5 32.65%（题干 query）/ 31.76%（Top-8 关键词 query），随机基线 19.97%；Hit@5 76.47% / 77.94%，随机基线 65.37%；单次检索约 0.3 ms。
+> 为 LLM 阅读生成器加入检索增强（RAG）：基于 2010–2026 年 68 篇英二真题构建 BM25 检索，生成前召回 Top-3 相似真题作为风格参考；设计 10-gram 复制检测与重试反馈，避免模型洗稿；离线评测同题材 Precision@5 32.65%（题干 query）/ 31.76%（Top-8 关键词 query），随机基线 19.97%；Hit@5 76.47% / 77.94%，随机基线 65.37%；单次检索约 0.3 ms。
 
 > 支持 BM25 / embedding / RRF 混合检索三种模式，embedding 失败自动回退 BM25，保证每日定时任务不被外部接口阻塞。
+
+## 9. 代码阅读顺序
+
+1. `rag/corpus.py`：加载 68 篇真题、清洗、分词与轻量词干化。
+2. `rag/retriever.py`：BM25 打分、embedding 可选后端、RRF 融合、失败降级。
+3. `rag/eval.py`：自检索自检、同题材评测、关键词 query 评测、随机基线。
+4. `main.py` 的 `gen_article_and_translation()`：把检索结果拼进 Prompt，接 10-gram 复制检测。
+5. `main.py` 的 `generate_passage()`：把 `references` / `retrieval` 写进结果，PDF 用 `_refs_html()` 渲染。
+6. `tests/test_rag.py`：不依赖 LLM 的回归测试；`.github/workflows/rag-tests.yml` 是 CI。
