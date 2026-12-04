@@ -5,6 +5,7 @@ import json
 import time
 import shutil
 import tempfile
+import threading
 import requests
 import smtplib
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,19 @@ from email.header import Header
 from email.utils import formataddr
 from weasyprint import HTML
 import html as _html_mod
+
+try:
+    from rag.retriever import Retriever
+    from rag.citations import (
+        build_prompt_context,
+        build_retrieval_metadata,
+        format_references,
+    )
+    _RAG_AVAILABLE = True
+    _RAG_IMPORT_ERROR = None
+except Exception as _rag_exc:  # 允许在没装 RAG 依赖时退化为原流程
+    _RAG_AVAILABLE = False
+    _RAG_IMPORT_ERROR = _rag_exc
 
 # ===================== 配置读取 =====================
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "").rstrip("/")
@@ -33,9 +47,26 @@ PASSAGE_WORKERS = int(os.getenv("PASSAGE_WORKERS", "3"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "5"))
 LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "300"))
 API_MAX_RETRIES = int(os.getenv("API_MAX_RETRIES", "3"))
+RAG_ENABLED = os.getenv("RAG_ENABLED", "1") == "1"
+RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
+RAG_MAX_CHARS = int(os.getenv("RAG_MAX_CHARS", "800"))
+RAG_MIN_COPY_NGRAM = int(os.getenv("RAG_MIN_COPY_NGRAM", "10"))
 
 BEIJING_TZ = timezone(timedelta(hours=8))
 TODAY = datetime.now(BEIJING_TZ).strftime("%Y-%m-%d")
+
+_retriever = None
+_retriever_lock = threading.Lock()
+
+
+def get_retriever():
+    """Lazy singleton; BM25 index build is cheap but shared across threads."""
+    global _retriever
+    if _retriever is None:
+        with _retriever_lock:
+            if _retriever is None:
+                _retriever = Retriever()
+    return _retriever
 
 
 def mask_email(email: str) -> str:
@@ -311,6 +342,23 @@ def _cjk_ratio(text: str) -> float:
     return len(_CJK_RE.findall(text)) / max(len(text), 1)
 
 
+def _word_ngrams(text: str, n: int) -> set[str]:
+    words = re.findall(r"[a-z']+", text.lower())
+    return {" ".join(words[i:i + n]) for i in range(max(0, len(words) - n + 1))}
+
+
+def _validate_no_copy(article: str, references: list, n: int) -> str | None:
+    """Reject verbatim n-gram overlap with retrieved passages; style borrowing is fine."""
+    if not references or n <= 0:
+        return None
+    reference_text = "\n".join(result.passage.article for result in references)
+    overlap = _word_ngrams(article, n) & _word_ngrams(reference_text, n)
+    if overlap:
+        sample = sorted(overlap)[0]
+        return f"文章与参考真题出现连续{n}词重合（{sample}），请改写，不得复制原句"
+    return None
+
+
 def _validate_art_trans(d: dict, max_words: int = 0, min_bold: int = 0) -> str | None:
     """校验文章+翻译的结构与语言，返回问题描述；None表示通过"""
     article = d.get("article")
@@ -359,13 +407,29 @@ def _validate_qa(d: dict) -> str | None:
     return None
 
 
-def gen_article_and_translation(word_list, text_idx, config):
+def gen_article_and_translation(word_list, text_idx, config, retrieved=None):
+    if retrieved is None and RAG_ENABLED and _RAG_AVAILABLE:
+        try:
+            retrieved = get_retriever().search(" ".join(word_list), top_k=RAG_TOP_K)
+        except Exception as exc:
+            print(f"⚠️ RAG 检索失败，回退无检索生成: {exc}", flush=True)
+            retrieved = []
+    retrieved = retrieved or []
     if len(word_list) > 18:
         wc_rule = (f"{config['word_count']}词；本篇目标单词较多（{len(word_list)}个），"
                    "词数可放宽至最多500词、段数6-8段，优先保证每个单词的语境自然典型")
     else:
         wc_rule = (f"{config['word_count']}词（硬性要求：写完后逐段清点，超出上限必须删减冗余修饰语，"
                    "宁可句子紧凑也不要超词；词数不达标视为不合格）")
+    rag_section = ""
+    if retrieved:
+        rag_section = (
+            "\n【参考真题片段（检索增强，仅用于风格与结构参考）】\n"
+            f"以下 {len(retrieved)} 篇是从 2010-2026 英二 Part A 中检索出的相似真题。"
+            "只借鉴题材、段落节奏、论证结构和语言难度，禁止复制原句，禁止复述其中的具体事件、人名、数据；"
+            f"生成文章与参考片段不得出现连续 {RAG_MIN_COPY_NGRAM} 个单词相同。\n\n"
+            f"{build_prompt_context(retrieved, RAG_MAX_CHARS)}\n"
+        )
     prompt = f"""请根据提供的单词列表，撰写一篇考研英语二阅读理解Part A风格的文章及其中文翻译。
 
 【文章风格要求（对标英二历年真题Text，2010-2026统计校准）】
@@ -386,7 +450,7 @@ def gen_article_and_translation(word_list, text_idx, config):
    - "experts reckon that ..."（真题常用）
    引用要专家观点与数据/民调混合，不要全是同一种；引用力度可轻可重（真题有的文章只提官方统计/年度调查，不一定要每篇都出现人名）。
 5. 语气要求（真题外刊评论的核心特征，务必模仿）：客观但**有温度、有态度**——允许使用柔性评价词（of course / too many / surely / sadly / even / hardly）含蓄表达作者立场，用具体细节的并置让读者自己得出判断，而非直接说教。数据要具体到可感知的量级（真题"230 libraries closed"式），少用抽象百分比口号。结尾方式（真题以作者态度确认为主，占两成以上，其次为呼吁行动、专家建议、趋势预判、开放式问题）：作者态度确认／呼吁行动（可对读者直接建议）／专家建议／趋势预判／开放式问题，行文客观但隐含作者态度与倾向，为推理题和态度题留出命题空间。
-
+{rag_section}
 【逻辑主线要求（最高优先级，与目标单词并列）】
 1. 全文必须围绕**一个具体的中心议题**展开：不是泛泛的社会话题，而是某一项具体政策、事件、研究或争议（真题如"英国小镇对空置商铺征占用税引发争议"、"美国最高法院关于基因专利的裁决"、"欧洲职场女性配额政策之争"）。第1段就要点明该具体议题，全篇只推进这一个议题的讨论，禁止中途换话题、禁止并列堆砌多个话题。
 2. 段落功能地图（按此规划段落，5-6段时用标准分配；段落数多可拆细、少可合并）：
@@ -418,8 +482,18 @@ def gen_article_and_translation(word_list, text_idx, config):
     _m = _re.search(r"(\d+)-(\d+)", config["word_count"])
     _max_wc = int(_m.group(2)) + 60 if _m else 0
     _min_bold = max(6, int(len(word_list) * 0.6))
-    return call_llm_json(prompt, config["temperature"],
-                         validator=lambda d: _validate_art_trans(d, max_words=_max_wc, min_bold=_min_bold))
+
+    def _validator(d):
+        problem = _validate_art_trans(d, max_words=_max_wc, min_bold=_min_bold)
+        if problem:
+            return problem
+        return _validate_no_copy(d.get("article", ""), retrieved, RAG_MIN_COPY_NGRAM)
+
+    result = call_llm_json(prompt, config["temperature"], validator=_validator)
+    result["references"] = format_references(retrieved)
+    result["retrieval"] = build_retrieval_metadata(retrieved)
+    result["rag_query"] = " ".join(word_list)
+    return result
 
 
 def gen_questions_and_analysis(article, word_list, config, extra_words=()):
@@ -489,14 +563,21 @@ def _missing_words(article: str, word_list: list[str]) -> list[str]:
     return missing
 
 
-def generate_passage(work_dir, word_list, text_idx, config, tag=""):
+def generate_passage(work_dir, word_list, text_idx, config, tag="", retrieved=None):
+    if retrieved is None and RAG_ENABLED and _RAG_AVAILABLE:
+        try:
+            retrieved = get_retriever().search(" ".join(word_list), top_k=RAG_TOP_K)
+        except Exception as exc:
+            print(f"{tag}    ⚠️ RAG 检索失败，回退无检索生成: {exc}", flush=True)
+            retrieved = []
+    retrieved = retrieved or []
     # 组内单词分两层：前WORDS_PER_TEXT个嵌入文章（保证文章自然），其余优先复现在题干/选项
     embed_words = word_list[:WORDS_PER_TEXT]
     extra_words = word_list[WORDS_PER_TEXT:]
 
     art_trans = load_json(work_dir, text_idx, "art_trans")
     if not art_trans:
-        art_trans = gen_article_and_translation(embed_words, text_idx, config)
+        art_trans = gen_article_and_translation(embed_words, text_idx, config, retrieved=retrieved)
         save_json(work_dir, text_idx, "art_trans", art_trans)
         print(f"{tag}    📄 Text {text_idx} 文章 ✅", flush=True)
     else:
@@ -518,7 +599,11 @@ def generate_passage(work_dir, word_list, text_idx, config, tag=""):
         "article": art_trans.get("article", ""),
         "translation": art_trans.get("translation", ""),
         "questions": qa.get("questions", []),
+        "references": art_trans.get("references", []),
+        "retrieval": art_trans.get("retrieval", []),
     }
+    if passage["references"]:
+        print(f"{tag}    🔎 Text {text_idx} 参考: {'、'.join(passage['references'])}", flush=True)
     # 统计整组单词在"文章+题目"中的最终覆盖情况
     combined = passage["article"] + " " + json.dumps(passage["questions"], ensure_ascii=False)
     passage["uncovered"] = _missing_words(combined, word_list)
@@ -568,10 +653,18 @@ def analysis_to_html(questions):
     return "\n".join(parts)
 
 
+def _refs_html(passage):
+    refs = passage.get("references") or []
+    if not refs:
+        return ""
+    return f'<div class="refs">参考真题：{_esc("、".join(refs))}</div>'
+
+
 # ===================== PDF 模板生成 =====================
 def build_pdf_html(passage_results, all_words, config, uncovered=None):
     readings = "\n".join(
         f'<div class="passage-block"><h2 class="passage-title">Text {i}</h2>'
+        f'{_refs_html(r)}'
         f'<div class="article">{article_to_html(r["article"])}</div>'
         f'<h3 class="questions-title">Questions</h3>'
         f'{questions_to_html(r["questions"])}</div><hr class="passage-divider">'
@@ -609,6 +702,7 @@ body {{ font-family: 'Noto Serif CJK SC','Songti SC','SimSun',serif; font-size: 
 .header .meta {{ color: #7f8c8d; font-size: 9.5pt; }}
 .passage-block {{ margin-bottom: 8px; }}
 .passage-title {{ font-size: 14pt; color: #1a1a2e; border-left: 5px solid #3498db; padding-left: 12px; margin: 0 0 14px 0; }}
+.refs {{ margin: -6px 0 12px 17px; color: #7f8c8d; font-size: 8.5pt; }}
 .article p {{ margin: 0 0 10px 0; text-align: justify; text-indent: 2em; }}
 .article strong {{ color: #c0392b; font-weight: 700; }}
 .questions-title {{ font-size: 12pt; color: #1a1a2e; border-left: 5px solid #e67e22; padding-left: 12px; margin: 0 0 14px 0; }}
@@ -704,6 +798,13 @@ def process_user(user) -> bool:
 
     print(f"\n{'─'*60}")
     print(f"{tag} 🚀 开始处理 | 难度：{config['name']}")
+    if RAG_ENABLED and _RAG_AVAILABLE:
+        try:
+            print(f"{tag} 🔎 RAG: {get_retriever().describe()}")
+        except Exception as exc:
+            print(f"{tag} ⚠️ RAG 初始化失败，回退无检索生成: {exc}")
+    elif RAG_ENABLED:
+        print(f"{tag} ⚠️ RAG 不可用，回退无检索生成: {_RAG_IMPORT_ERROR}")
     print(f"{'─'*60}")
 
     try:
